@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6dc53a19-5cee-48a2-953a-3c670c23d1c7" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Borders.jpg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="6dc53a19-5cee-48a2-953a-3c670c23d1c7" name="Changes" comment="- Lavet ny map&#10;- Har skulle skalere billeder ned for at programmet virker&#10;- Har lavet 2-lags map">
       <change beforePath="$PROJECT_DIR$/Map.py" beforeDir="false" afterPath="$PROJECT_DIR$/Map.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -85,9 +83,22 @@
       <option name="presentableId" value="Default" />
       <updated>1792485811960</updated>
     </task>
+    <task id="LOCAL-00001" summary="- Lavet ny map&#10;- Har skulle skalere billeder ned for at programmet virker&#10;- Har lavet 2-lags map">
+      <option name="closed" value="true" />
+      <created>1793302357856</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1793302357856</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="- Lavet ny map&#10;- Har skulle skalere billeder ned for at programmet virker&#10;- Har lavet 2-lags map" />
+    <option name="LAST_COMMIT_MESSAGE" value="- Lavet ny map&#10;- Har skulle skalere billeder ned for at programmet virker&#10;- Har lavet 2-lags map" />
   </component>
 </project>
