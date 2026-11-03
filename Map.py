@@ -1,7 +1,7 @@
 
 #Importer packages
-#Pygame
 import pygame
+import numpy as np
 #Pygame konstanter som "fullscreen" osv.
 from pygame.locals import *
 
@@ -21,36 +21,52 @@ maph, mapb =2000,2000
 pic=pygame.transform.scale(pic,(maph,mapb))
 pic2=pygame.transform.scale(pic2,(maph,mapb))
 
-mapx, mapy=0,0
+mapx, mapy=-250,0
 
 billedeylok=-150
-
-#Indsætter billedet ind på skærmen med en størrelse på 2000x2000, og siger at den skal starte i top venstre hjørne.
-screen.blit(pygame.transform.scale(pic, (2000,2000)), (0,billedeylok))
-screen.blit(pygame.transform.scale(pic2, (2000,2000)), (0,billedeylok))
+billedexlok=0
 
 #Definerer on_click som at være lig med klik kommando fra pygame
 on_click = pygame.mouse.get_pressed()
 
+highlight = None
 
 #Laver en funktion med parameter event
 def coldet(event):
-    x=event.pos[0] - mapx
-    y=event.pos[1] - mapy
-    if 0<=x<pic2.get_width() and 0<=y<pic2.get_height():
-        farve = pic.get_at((x, y))
-        print("Farve:", farve)
+    global highlight
 
-    else: print("Du klikker udenfor")
+    x = event.pos[0] - mapx
+    y = event.pos[1] - billedeylok
+
+    if 0 <= x < maph and 0 <= y < mapb:
+        colour = pic.get_at((x, y))
+
+        pixels = pygame.surfarray.array3d(pic)
+
+        mask = (
+                (pixels[:, :, 0] == colour.r) &
+                (pixels[:, :, 1] == colour.g) &
+                (pixels[:, :, 2] == colour.b)
+        )
+
+        highlight = pygame.Surface(pic.get_size(), pygame.SRCALPHA)
+        highlight_pixels = pygame.surfarray.pixels3d(highlight)
+        highlight_pixels[mask] = (255, 255, 0)
+        del highlight_pixels
+
+        alpha = pygame.surfarray.pixels_alpha(highlight)
+        alpha[mask] = 120
+        del alpha
+
 
 def down():
     global billedeylok
-    billedeylok-=50
+    billedeylok-=200
 
 def up():
     global billedeylok
 
-    billedeylok+=50
+    billedeylok+=200
 
 running = True
 while running:
@@ -68,9 +84,14 @@ while running:
             if event.key == pygame.K_UP:
                 up()
 
+
+
     screen.fill((0, 0, 0))
     screen.blit(pic, (mapx, billedeylok))
     screen.blit(pic2, (mapx, billedeylok))
+
+    if highlight:
+        screen.blit(highlight, (mapx, billedeylok))
 
     pygame.display.flip()
 
