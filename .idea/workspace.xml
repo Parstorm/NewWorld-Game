@@ -5,6 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="6dc53a19-5cee-48a2-953a-3c670c23d1c7" name="Changes" comment="- Lavet ny map&#10;- Har skulle skalere billeder ned for at programmet virker&#10;- Har lavet 2-lags map">
+      <change afterPath="$PROJECT_DIR$/Borders png.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Colonization.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/borders white image.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Map.py" beforeDir="false" afterPath="$PROJECT_DIR$/Map.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
