@@ -2,10 +2,12 @@ import pygame
 
 # pygame setup
 pygame.init()
-skærm = pygame.display.set_mode((1280, 720))
+
+skaerm = pygame.display.set_mode((1280, 720))
 clock = pygame.time.Clock()
-kør = True
-start_sang = r"C:\Users\seb08\Downloads\The Dark Night (Suspense Background Music Suspenseful background music).mp3"
+koer = True
+start_sang = "The Dark Night.mp3"
+
 music = pygame.mixer.music
 
 #Kodestart
@@ -13,24 +15,43 @@ music = pygame.mixer.music
 music.load(start_sang)
 music.play(-1)
 
-skærm.fill("black")
+skaerm.fill("black")
 
 while kør:
     tick_tæller = pygame.time.get_ticks()
 
     if tick_tæller >= 5000:
-        skærm.fill("green")
+        skaerm.fill("green")
         music.pause()
     if tick_tæller >= 10000:
-        skærm.fill("purple")
+        skaerm.fill("purple")
         music.unpause()
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
-            kør = False
+            koer = False
 
-    # flip() the display to put your work on screen
+    # flip() display til at putte det på skærmen
     pygame.display.flip()
 
-    clock.tick(60)  # limits FPS to 60
+    clock.tick(60)  # grænse på 60 FPS
+
+skaerm.fill("black")
+
+while koer:
+    tick_taeller = pygame.time.get_ticks()
+
+    if tick_taeller >= 5000:
+        skaerm.fill("green")
+        music.pause()
+    if tick_taeller >= 10000:
+        skaerm.fill("purple")
+        music.unpause()
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            kor = False
+
+    pygame.display.flip()
+
+    clock.tick(60)
 
 pygame.quit()
