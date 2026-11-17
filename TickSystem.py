@@ -17,13 +17,13 @@ music.play(-1)
 
 skaerm.fill("black")
 
-while kør:
-    tick_tæller = pygame.time.get_ticks()
+while koer:
+    tick_taeller = pygame.time.get_ticks()
 
-    if tick_tæller >= 5000:
+    if tick_taeller >= 5000:
         skaerm.fill("green")
         music.pause()
-    if tick_tæller >= 10000:
+    if tick_taeller >= 10000:
         skaerm.fill("purple")
         music.unpause()
     for event in pygame.event.get():
