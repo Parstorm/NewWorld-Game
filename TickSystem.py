@@ -18,8 +18,6 @@ skærm.fill("black")
 while kør:
     tick_tæller = pygame.time.get_ticks()
 
-    print(tick_tæller)
-
     if tick_tæller >= 5000:
         skærm.fill("green")
         music.pause()
