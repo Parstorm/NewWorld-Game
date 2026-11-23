@@ -7,36 +7,37 @@ from pygame.locals import *
 # Klargøre alle modules som er tilhængende
 pygame.init()
 
+#SSOT for display størrelse:
+
+Screenbredde=1500
+Screenhojde=800
+
 # Sætter skærm størrelse
 screen = pygame.display.set_mode((1500, 800))
 
 # Siger pygame skal loade to billeder fra dette projekt:
-pic = pygame.image.load("Borders png.png").convert()
-pic2 = pygame.image.load("borders white image.png").convert()
+pic = pygame.image.load("MAP FARVER4x.png").convert()
+pic2 = pygame.image.load("Map final breddere grænser.png").convert()
 
 # Gør begge billeder 2000x2000 store
-maph, mapb = 2000, 2000
+maph, mapb = 3200, 6000
 pic = pygame.transform.scale(pic, (maph, mapb))
 pic2 = pygame.transform.scale(pic2, (maph, mapb))
 
 # Kortets start position
-mapx, mapy = -250, 0
+map_x = -250
+map_y = -150
 
-# Hvor meget billedet er rykket op/ned og til siden
-billedeylok = -150
-billedexlok = 0
 
 # Definerer on_click som at være lig med klik kommando fra pygame
 on_click = pygame.mouse.get_pressed()
 
 # Laver en dictionary af alle stater og deres tilhørende farve (nu som tuples)
-tilesdict = {
-    "Navn": ["Canada", "Alaska", "Pacific Coast", "East Coast", "Mexico", "Central America",
-             "Guyana", "Suriname", "Peru", "Bolivia", "Brazil", "Argentina"],
-    "Hex": [(239, 228, 176, 255), (254, 174, 201, 255), (237, 28, 36, 255), (181, 230, 29, 255),
-            (185, 122, 87, 255), (136, 0, 21, 255), (255, 127, 39, 255), (34, 177, 76, 255),
-            (255, 242, 0, 255), (112, 146, 190, 255), (163, 73, 164, 255), (200, 191, 231, 255)],
-}
+
+pixel_array = pygame.surfarray.array3d(pic).transpose(1, 0, 2)
+
+pixel_colors = pixel_array.reshape(-1, 3)
+
 
 
 # Laver en funktion med parameter event
@@ -51,10 +52,10 @@ def coldet(event):
         farve = tuple(pic.get_at((x, y)))
 
         # Går igennem alle farver og leder efter en der matcher
-        for i in range(len(tilesdict["Hex"])):
-            if farve == tilesdict["Hex"][i]:
-                print("Tile:", tilesdict["Navn"][i])
-                return
+#        for i in range(len(tilesdict["Hex"])):
+#           if farve == tilesdict["Hex"][i]:
+#                print("Tile:", tilesdict["Navn"][i])
+#                return
 
         # Hvis loopet er færdigt uden match, findes farven ikke
         print("Ingen tile fundet")
@@ -78,6 +79,24 @@ def up():
 
     if billedeylok > 0:
         billedeylok = 0
+
+#Rykker billedet fra side til side
+
+def hojre():
+    global billedexlok
+    billedexlok += 200
+
+    if billedexlok > 0:
+        billedexlok = 0
+
+
+def venstre():
+    global billedexlok
+    billedexlok -= 200
+
+    if billedexlok > 0:
+        billedexlok = 0
+
 
 # Skal senere vise info om en tile
 def infobox():
@@ -104,6 +123,12 @@ while running:
 
             if event.key == pygame.K_UP:
                 up()
+
+            if event.key == pygame.K_RIGHT:
+                hojre()
+
+            if event.key == pygame.K_LEFT:
+                venstre()
 
     # Tegner baggrund og begge billeder
     screen.fill((0, 0, 0))
