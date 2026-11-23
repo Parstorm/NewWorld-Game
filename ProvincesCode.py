@@ -6,8 +6,9 @@ BASE_POPULATION = 1000
 class Province():
     def __init__(self, name):
         self.name = name
-        self.population = BASE_POPULATION
         self.resource = self.random_resource_generator()
+        self.population = BASE_POPULATION
+
 
     def random_resource_generator(self):
         resource_list = ["Guld", "Træ", "Kul", "Korn", "Husdyr", "Sten"]
@@ -40,6 +41,24 @@ provinces_list.append(Province("Texas"))
 provinces_list.append(Province("Montana"))
 provinces_list.append(Province("Nevada"))
 provinces_list.append(Province("California"))
+provinces_list.append(Province("Baja California"))
+provinces_list.append(Province("North Mexico"))
+provinces_list.append(Province("South Mexico"))
+provinces_list.append(Province("Yucatan"))
+provinces_list.append(Province("Panama"))
+provinces_list.append(Province("Peru"))
+provinces_list.append(Province("Amazonas"))
+provinces_list.append(Province("Maracaibo"))
+provinces_list.append(Province("Guyana"))
+provinces_list.append(Province("Belem"))
+provinces_list.append(Province("Planalto Central"))
+provinces_list.append(Province("Brasilia"))
+provinces_list.append(Province("Salvador"))
+provinces_list.append(Province("Rio De Janeiro"))
+provinces_list.append(Province("Rio Grande Do Sul"))
+provinces_list.append(Province("Rio De La Plata"))
+provinces_list.append(Province("Chile"))
+provinces_list.append(Province("Patagonia"))
 
 # Gå igennem listen og print resultatet (bare så jeg kan tjekke at alt er rigtig den kan slettes senere)
 for prov in provinces_list:
