@@ -5,8 +5,18 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="6dc53a19-5cee-48a2-953a-3c670c23d1c7" name="Changes" comment="- Lavet ny map&#10;- Har skulle skalere billeder ned for at programmet virker&#10;- Har lavet 2-lags map">
+      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Borders png.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Borders.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Colonization.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Mapbillede.jpg" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/The Dark Night.mp3" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/TickSystem.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/borders white image.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/map2.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/NewWorld.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/NewWorld.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Map.py" beforeDir="false" afterPath="$PROJECT_DIR$/Map.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TickSystem.py" beforeDir="false" afterPath="$PROJECT_DIR$/TickSystem.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -52,7 +62,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "Merging main",
     "last_opened_file_path": "C:/Users/axsew/PycharmProjects/NewWorld",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
@@ -107,8 +117,21 @@
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="- Lavet ny map&#10;- Har skulle skalere billeder ned for at programmet virker&#10;- Har lavet 2-lags map" />
-    <option name="LAST_COMMIT_MESSAGE" value="- Lavet ny map&#10;- Har skulle skalere billeder ned for at programmet virker&#10;- Har lavet 2-lags map" />
+    <MESSAGE value="polish dokumentet" />
+    <option name="LAST_COMMIT_MESSAGE" value="polish dokumentet" />
+    <option name="LAST_CHUNK_COMMIT_MESSAGE" value="polish dokumentet" />
   </component>
 </project>
