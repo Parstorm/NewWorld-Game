@@ -1,44 +1,46 @@
-import pygame
 import random
 
+# Konstant for standard befolkningstal
+BASE_POPULATION = 1000
+
 class Province():
-    def __init__(self, name, population, color):
+    def __init__(self, name):
         self.name = name
-        self.population = population
-        self.color = color
+        self.population = BASE_POPULATION
         self.resource = self.random_resource_generator()
 
     def random_resource_generator(self):
         resource_list = ["Guld", "Træ", "Kul", "Korn", "Husdyr", "Sten"]
         return random.choice(resource_list)
 
-
+# Opret tom liste og tilføj alle provinserne
 provinces_list = []
-    provinces_list.append(Province("Alaska", 1000))
 
-    tile02 = Province("North Yukon", "gold", 1000)
-    tile03 = Province("South Yukon", "gold", 1000)
-    tile04 = Province("Inuit", "gold", 1000)
-    tile05 = Province("Manitoba", "gold", 1000)
-    tile06 = Province("British Colombia", "gold", 1000)
-    tile07 = Province("Cascadian Range", "gold", 1000)
-    tile08 = Province("Alberta", "gold", 1000)
-    tile09 = Province("Ontario North", "gold", 1000)
-    tile10 = Province("Ontario South", "gold", 1000)
-    tile11 = Province("Quebec", "gold", 1000)
-    tile12 = Province("toronto", "gold", 1000)
-    tile13 = Province("Labrador", "gold", 1000)
-    tile14 = Province("New Brunswick", "gold", 1000)
-    tile15 = Province("Ohio", "gold", 1000)
-    tile16 = Province("New York", "gold", 1000)
-    tile17 = Province("Virginia", "gold", 1000)
-    tile18 = Province("Appalachian Range", "gold", 1000)
-    tile19 = Province("Florida", "gold", 1000)
-    tile20 = Province("North Mississippi", "gold", 1000)
-    tile21 = Province("Texas", "gold", 1000)
-    tile22 = Province("Montana", "gold", 1000)
-    tile23 = Province("Nevada", "gold", 1000)
-    tile24 = Province("California", "gold", 1000)
+provinces_list.append(Province("Alaska"))
+provinces_list.append(Province("North Yukon"))
+provinces_list.append(Province("South Yukon"))
+provinces_list.append(Province("Inuit"))
+provinces_list.append(Province("Manitoba"))
+provinces_list.append(Province("British Colombia"))
+provinces_list.append(Province("Cascadian Range"))
+provinces_list.append(Province("Alberta"))
+provinces_list.append(Province("Ontario North"))
+provinces_list.append(Province("Ontario South"))
+provinces_list.append(Province("Quebec"))
+provinces_list.append(Province("Toronto"))
+provinces_list.append(Province("Labrador"))
+provinces_list.append(Province("New Brunswick"))
+provinces_list.append(Province("Ohio"))
+provinces_list.append(Province("New York"))
+provinces_list.append(Province("Virginia"))
+provinces_list.append(Province("Appalachian Range"))
+provinces_list.append(Province("Florida"))
+provinces_list.append(Province("North Mississippi"))
+provinces_list.append(Province("Texas"))
+provinces_list.append(Province("Montana"))
+provinces_list.append(Province("Nevada"))
+provinces_list.append(Province("California"))
 
+# Gå igennem listen og print resultatet (bare så jeg kan tjekke at alt er rigtig den kan slettes senere)
 for prov in provinces_list:
     print(f"Provins: {prov.name} | Ressource: {prov.resource} | Befolkning: {prov.population}")
