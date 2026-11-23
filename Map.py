@@ -7,77 +7,102 @@ from pygame.locals import *
 # Klargøre alle modules som er tilhængende
 pygame.init()
 
+#SSOT for display størrelse:
+
+Screenbredde=1500
+Screenhojde=800
+
+#gør klar til fps
+clock = pygame.time.Clock()
+
 # Sætter skærm størrelse
-screen = pygame.display.set_mode((1500, 800))
+screen = pygame.display.set_mode((Screenbredde, Screenhojde))
 
 # Siger pygame skal loade to billeder fra dette projekt:
-pic = pygame.image.load("Borders png.png").convert()
-pic2 = pygame.image.load("borders white image.png").convert()
+pic = pygame.image.load("MAP FARVER@videospil2.png").convert()
+pic2 = pygame.image.load("Map final breddere grænser@videospil2.png").convert()
 
-# Gør begge billeder 2000x2000 store
-maph, mapb = 2000, 2000
-pic = pygame.transform.scale(pic, (maph, mapb))
-pic2 = pygame.transform.scale(pic2, (maph, mapb))
+print("Pic størrelse:", pic.get_size())
+print("Pic2 størrelse:", pic2.get_size())
+
+# Gør begge billeder 3200x6000 store
+maph = 4800
+mapb = 3200
+pic = pygame.transform.scale(pic, (mapb, maph))
+pic2 = pygame.transform.scale(pic2, (mapb, maph))
 
 # Kortets start position
-mapx, mapy = -250, 0
+map_x = -250
+map_y = -150
 
-# Hvor meget billedet er rykket op/ned og til siden
-billedeylok = -150
-billedexlok = 0
 
 # Definerer on_click som at være lig med klik kommando fra pygame
 on_click = pygame.mouse.get_pressed()
 
 # Laver en dictionary af alle stater og deres tilhørende farve (nu som tuples)
-tilesdict = {
-    "Navn": ["Canada", "Alaska", "Pacific Coast", "East Coast", "Mexico", "Central America",
-             "Guyana", "Suriname", "Peru", "Bolivia", "Brazil", "Argentina"],
-    "Hex": [(239, 228, 176, 255), (254, 174, 201, 255), (237, 28, 36, 255), (181, 230, 29, 255),
-            (185, 122, 87, 255), (136, 0, 21, 255), (255, 127, 39, 255), (34, 177, 76, 255),
-            (255, 242, 0, 255), (112, 146, 190, 255), (163, 73, 164, 255), (200, 191, 231, 255)],
-}
+
+pixel_array = pygame.surfarray.array3d(pic).transpose(1, 0, 2)
+
+pixel_colors = pixel_array.reshape(-1, 3)
+
 
 
 # Laver en funktion med parameter event
 def coldet(event):
     # Finder musens position på billedet (ikke bare på skærmen)
-    x = event.pos[0] - mapx
-    y = event.pos[1] - billedeylok
+    x = event.pos[0] - map_x
+    y = event.pos[1] - map_y
 
     # Tjekker at man klikker inde på billedet
     if 0 <= x < pic2.get_width() and 0 <= y < pic2.get_height():
-        # Henter farven på det sted man klikkede
-        farve = tuple(pic.get_at((x, y)))
+        # Hent pixelens farve
+        farve = tuple(pic.get_at((x, y))[:3])
 
-        # Går igennem alle farver og leder efter en der matcher
-        for i in range(len(tilesdict["Hex"])):
-            if farve == tilesdict["Hex"][i]:
-                print("Tile:", tilesdict["Navn"][i])
-                return
+        print("Farve:", farve)
 
-        # Hvis loopet er færdigt uden match, findes farven ikke
-        print("Ingen tile fundet")
+        # Her kan du senere sammenligne med dine tile-farver
 
     else:
         print("Du klikker udenfor")
 
 
 # Rykker billedet op og ned
+
+# Flyt kortet ned
 def down():
-    global billedeylok
-    billedeylok -= 200
+    global map_y
+    map_y -= 200
 
-    if billedeylok < -(mapb - 800):
-        billedeylok = -(mapb - 800)
+    if map_y < -(maph - Screenhojde):
+        map_y = -(maph - Screenhojde)
 
 
+# Flyt kortet op
 def up():
-    global billedeylok
-    billedeylok += 200
+    global map_y
+    map_y += 200
 
-    if billedeylok > 0:
-        billedeylok = 0
+    if map_y > 0:
+        map_y = 0
+
+# Flyt kortet til højre
+def hojre():
+    global map_x
+    map_x -= 200
+
+    if map_x < -(mapb - Screenbredde):
+        map_x = -(mapb - Screenbredde)
+
+
+# Flyt kortet til venstre
+def venstre():
+    global map_x
+    map_x += 200
+
+    if map_x > 0:
+        map_x = 0
+
+
 
 # Skal senere vise info om en tile
 def infobox():
@@ -105,12 +130,20 @@ while running:
             if event.key == pygame.K_UP:
                 up()
 
+            if event.key == pygame.K_RIGHT:
+                hojre()
+
+            if event.key == pygame.K_LEFT:
+                venstre()
+
     # Tegner baggrund og begge billeder
     screen.fill((0, 0, 0))
-    screen.blit(pic, (mapx, billedeylok))
-    screen.blit(pic2, (mapx, billedeylok))
+    screen.blit(pic, (map_x, map_y))
+    screen.blit(pic2, (map_x, map_y))
 
     # Opdaterer skærmen
     pygame.display.flip()
+
+    clock.tick(60)
 
 pygame.quit()

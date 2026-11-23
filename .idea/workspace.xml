@@ -5,18 +5,19 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="6dc53a19-5cee-48a2-953a-3c670c23d1c7" name="Changes" comment="- Lavet ny map&#10;- Har skulle skalere billeder ned for at programmet virker&#10;- Har lavet 2-lags map">
-      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Borders png.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Borders.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Colonization.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Mapbillede.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/The Dark Night.mp3" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/borders white image.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/map2.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/MAP FARVER4x.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/MAP FARVER@videospil2.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Map final breddere grænser.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Map final breddere grænser@videospil2.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Map. HiFi map.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/NewWorld.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/NewWorld.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Borders png.png" beforeDir="false" afterPath="$PROJECT_DIR$/Lo fi map design/Borders png.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Borders.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/Lo fi map design/Borders.jpg" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Map.py" beforeDir="false" afterPath="$PROJECT_DIR$/Map.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TickSystem.py" beforeDir="false" afterPath="$PROJECT_DIR$/TickSystem.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Mapbillede.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/Lo fi map design/Mapbillede.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/borders white image.png" beforeDir="false" afterPath="$PROJECT_DIR$/Lo fi map design/borders white image.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/map2.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/Lo fi map design/map2.jpg" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -111,7 +112,15 @@
       <option name="project" value="LOCAL" />
       <updated>1794913748961</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="- Lavet ny map&#10;- Har skulle skalere billeder ned for at programmet virker&#10;- Har lavet 2-lags map">
+      <option name="closed" value="true" />
+      <created>1795421615850</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1795421615851</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -131,7 +140,8 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="- Lavet ny map&#10;- Har skulle skalere billeder ned for at programmet virker&#10;- Har lavet 2-lags map" />
     <MESSAGE value="polish dokumentet" />
-    <option name="LAST_COMMIT_MESSAGE" value="polish dokumentet" />
+    <MESSAGE value="Merge branch 'main' of https://github.com/Parstorm/NewWorld-Game&#10;&#10;# Conflicts:&#10;#&#9;TickSystem.py&#10;prøver at polsh tick-system dokumentet" />
+    <option name="LAST_COMMIT_MESSAGE" value="Merge branch 'main' of https://github.com/Parstorm/NewWorld-Game&#10;&#10;# Conflicts:&#10;#&#9;TickSystem.py&#10;prøver at polsh tick-system dokumentet" />
     <option name="LAST_CHUNK_COMMIT_MESSAGE" value="polish dokumentet" />
   </component>
 </project>
