@@ -1,4 +1,3 @@
-# Importer pakker og din ordbog fra provins-filen (antaget den hedder Province.py)
 import pygame
 import numpy as np
 from pygame.locals import *
@@ -46,7 +45,7 @@ def coldet(event):
         print("Du klikker udenfor")
 
 
-# Resten af dine flytte-funktioner (down, up, hojre, venstre) her...
+# flytte funktioner
 def down():
     global map_y
     map_y -= 200
