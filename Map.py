@@ -4,16 +4,12 @@ import numpy as np
 #Pygame konstanter som "fullscreen" osv.
 from pygame.locals import *
 
-# Klargøre alle modules som er tilhængende
-pygame.init()
 
 #SSOT for display størrelse:
 
 Screenbredde=1500
 Screenhojde=800
 
-#gør klar til fps
-clock = pygame.time.Clock()
 
 # Sætter skærm størrelse
 screen = pygame.display.set_mode((Screenbredde, Screenhojde))
@@ -144,6 +140,5 @@ while running:
     # Opdaterer skærmen
     pygame.display.flip()
 
-    clock.tick(60)
 
 pygame.quit()
