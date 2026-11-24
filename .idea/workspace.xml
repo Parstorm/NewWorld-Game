@@ -4,7 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6dc53a19-5cee-48a2-953a-3c670c23d1c7" name="Changes" comment="Tilføjet Provinces.py">
+    <list default="true" id="6dc53a19-5cee-48a2-953a-3c670c23d1c7" name="Changes" comment="Rettet ProvincesCode.py så color er fjernet, og alle provincer har BASE_POPULATION&#10;Tilføjet alle provinser">
+      <change beforePath="$PROJECT_DIR$/Map.py" beforeDir="false" afterPath="$PROJECT_DIR$/Map.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ProvincesCode.py" beforeDir="false" afterPath="$PROJECT_DIR$/ProvincesCode.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -43,6 +44,7 @@
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "Python.Map.executor": "Run",
+    "Python.ProvincesCode.executor": "Run",
     "Python.TickSystem.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
@@ -129,7 +131,23 @@
       <option name="project" value="LOCAL" />
       <updated>1795442441326</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="Rettet ProvincesCode.py så color er fjernet, og alle provincer har BASE_POPULATION">
+      <option name="closed" value="true" />
+      <created>1795466763325</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1795466763325</updated>
+    </task>
+    <task id="LOCAL-00008" summary="Rettet ProvincesCode.py så color er fjernet, og alle provincer har BASE_POPULATION&#10;Tilføjet alle provinser">
+      <option name="closed" value="true" />
+      <created>1795468955510</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1795468955510</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -152,7 +170,9 @@
     <MESSAGE value="Merge branch 'main' of https://github.com/Parstorm/NewWorld-Game&#10;&#10;# Conflicts:&#10;#&#9;TickSystem.py&#10;prøver at polsh tick-system dokumentet" />
     <MESSAGE value="Merge branch 'main' of https://github.com/Parstorm/NewWorld-Game" />
     <MESSAGE value="Tilføjet Provinces.py" />
-    <option name="LAST_COMMIT_MESSAGE" value="Tilføjet Provinces.py" />
+    <MESSAGE value="Rettet ProvincesCode.py så color er fjernet, og alle provincer har BASE_POPULATION" />
+    <MESSAGE value="Rettet ProvincesCode.py så color er fjernet, og alle provincer har BASE_POPULATION&#10;Tilføjet alle provinser" />
+    <option name="LAST_COMMIT_MESSAGE" value="Rettet ProvincesCode.py så color er fjernet, og alle provincer har BASE_POPULATION&#10;Tilføjet alle provinser" />
     <option name="LAST_CHUNK_COMMIT_MESSAGE" value="polish dokumentet" />
   </component>
 </project>

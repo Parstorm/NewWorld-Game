@@ -1,65 +1,82 @@
 import random
 
-# Konstant for standard befolkningstal
 BASE_POPULATION = 1000
 
 class Province():
-    def __init__(self, name):
+    def __init__(self, name, color):
         self.name = name
+        self.color = color
         self.resource = self.random_resource_generator()
         self.population = BASE_POPULATION
-
 
     def random_resource_generator(self):
         resource_list = ["Guld", "Træ", "Kul", "Korn", "Husdyr", "Sten"]
         return random.choice(resource_list)
 
-# Opret tom liste og tilføj alle provinserne
+province_colors = {
+    "Alaska": (50, 50, 50),
+    "North Yukon": (55, 55, 55),
+    "South Yukon": (60, 60, 60),
+    "Inuit": (10, 10, 10),
+    "Manitoba": (100, 80, 60),
+    "British Colombia": (100, 90, 90),
+    "Cascadian Range": (100, 60, 60),
+    "Alberta": (100, 90, 60),
+    "Ontario North": (130, 140, 110),
+    "Ontario South": (130, 140, 120),
+    "Quebec": (175, 120, 60),
+    "Toronto": (175, 160, 60),
+    "Labrador": (130, 140, 100),
+    "New Brunswick": (173, 172, 132),
+    "Ohio": (175, 120, 32),
+    "New York": (175, 31, 32),
+    "Virginia": (255, 31, 32),
+    "Appalachian Range": (100, 60, 60),
+    "Florida": (100, 140, 100),
+    "North Mississippi": (110, 140, 100),
+    "Texas": (100, 120, 100),
+    "Montana": (100, 110, 100),
+    "Nevada": (100, 100, 100),
+    "California": (100, 90, 100),
+    "Baja California": (130, 140, 150),
+    "North Mexico": (100, 130, 100),
+    "South Mexico": (130, 140, 170),
+    "Yucatan": (130, 160, 170),
+    "Panama": (175, 10, 74),
+    "Peru": (175, 110, 74),
+    "Amazonas": (175, 70, 74),
+    "Maracaibo": (175, 90, 74),
+    "Guyana": (175, 60, 74),
+    "Belem": (175, 255, 10),
+    "Planalto Central": (175, 255, 74),
+    "Brasilia": (175, 255, 110),
+    "Salvador": (175, 255, 30),
+    "Rio De Janeiro": (175, 255, 70),
+    "Rio Grande Do Sul": (175, 255, 150),
+    "Rio De La Plata": (175, 255, 170),
+    "Chile": (175, 255, 200),
+    "Patagonia": (255, 255, 100)
+}
+
 provinces_list = []
+color_to_province = {}  # Hoved-ordbog til at slå op med RGB-farve
 
-provinces_list.append(Province("Alaska"))
-provinces_list.append(Province("North Yukon"))
-provinces_list.append(Province("South Yukon"))
-provinces_list.append(Province("Inuit"))
-provinces_list.append(Province("Manitoba"))
-provinces_list.append(Province("British Colombia"))
-provinces_list.append(Province("Cascadian Range"))
-provinces_list.append(Province("Alberta"))
-provinces_list.append(Province("Ontario North"))
-provinces_list.append(Province("Ontario South"))
-provinces_list.append(Province("Quebec"))
-provinces_list.append(Province("Toronto"))
-provinces_list.append(Province("Labrador"))
-provinces_list.append(Province("New Brunswick"))
-provinces_list.append(Province("Ohio"))
-provinces_list.append(Province("New York"))
-provinces_list.append(Province("Virginia"))
-provinces_list.append(Province("Appalachian Range"))
-provinces_list.append(Province("Florida"))
-provinces_list.append(Province("North Mississippi"))
-provinces_list.append(Province("Texas"))
-provinces_list.append(Province("Montana"))
-provinces_list.append(Province("Nevada"))
-provinces_list.append(Province("California"))
-provinces_list.append(Province("Baja California"))
-provinces_list.append(Province("North Mexico"))
-provinces_list.append(Province("South Mexico"))
-provinces_list.append(Province("Yucatan"))
-provinces_list.append(Province("Panama"))
-provinces_list.append(Province("Peru"))
-provinces_list.append(Province("Amazonas"))
-provinces_list.append(Province("Maracaibo"))
-provinces_list.append(Province("Guyana"))
-provinces_list.append(Province("Belem"))
-provinces_list.append(Province("Planalto Central"))
-provinces_list.append(Province("Brasilia"))
-provinces_list.append(Province("Salvador"))
-provinces_list.append(Province("Rio De Janeiro"))
-provinces_list.append(Province("Rio Grande Do Sul"))
-provinces_list.append(Province("Rio De La Plata"))
-provinces_list.append(Province("Chile"))
-provinces_list.append(Province("Patagonia"))
+def add_province(name):
+    color = province_colors.get(name, (255, 255, 255))
+    prov = Province(name, color)
+    provinces_list.append(prov)
+    color_to_province[color] = prov  # Gemmer objektet med farven som nøgle for ordbog
 
-# Gå igennem listen og print resultatet (bare så jeg kan tjekke at alt er rigtig den kan slettes senere)
-for prov in provinces_list:
-    print(f"Provins: {prov.name} | Ressource: {prov.resource} | Befolkning: {prov.population}")
+# Tilføjer alle provinser
+names = [
+    "Alaska", "North Yukon", "South Yukon", "Inuit", "Manitoba", "British Colombia",
+    "Cascadian Range", "Alberta", "Ontario North", "Ontario South", "Quebec", "Toronto",
+    "Labrador", "New Brunswick", "Ohio", "New York", "Virginia", "Appalachian Range",
+    "Florida", "North Mississippi", "Texas", "Montana", "Nevada", "California",
+    "Baja California", "North Mexico", "South Mexico", "Yucatan", "Panama", "Peru",
+    "Amazonas", "Maracaibo", "Guyana", "Belem", "Planalto Central", "Brasilia",
+    "Salvador", "Rio De Janeiro", "Rio Grande Do Sul", "Rio De La Plata", "Chile", "Patagonia"
+]
+
+for name in names:
+    add_province(name)
