@@ -36,7 +36,6 @@ def coldet(event):
         clicked_province = color_to_province.get(farve)
 
         if clicked_province:
-            print(f"Provins fundet!")
             print(f"Navn: {clicked_province.name}")
             print(f"Ressource: {clicked_province.resource}")
             print(f"Befolkning: {clicked_province.population}")
