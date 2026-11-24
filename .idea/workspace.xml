@@ -4,11 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6dc53a19-5cee-48a2-953a-3c670c23d1c7" name="Changes" comment="- Lavet ny map&#10;- Har skulle skalere billeder ned for at programmet virker&#10;- Har lavet 2-lags map">
-      <change afterPath="$PROJECT_DIR$/MAP FARVER@videospil2.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Map final breddere grænser@videospil2.png" afterDir="false" />
+    <list default="true" id="6dc53a19-5cee-48a2-953a-3c670c23d1c7" name="Changes" comment="Rettet ProvincesCode.py så color er fjernet, og alle provincer har BASE_POPULATION&#10;Tilføjet alle provinser">
       <change beforePath="$PROJECT_DIR$/Map.py" beforeDir="false" afterPath="$PROJECT_DIR$/Map.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TickSystem.py" beforeDir="false" afterPath="$PROJECT_DIR$/TickSystem.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProvincesCode.py" beforeDir="false" afterPath="$PROJECT_DIR$/ProvincesCode.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -25,12 +23,9 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory">{
-  &quot;lastFilter&quot;: {
-    &quot;state&quot;: &quot;OPEN&quot;,
-    &quot;assignee&quot;: &quot;Parstorm&quot;
-  }
-}</component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {}
+}]]></component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/Parstorm/NewWorld-Game.git&quot;,
@@ -49,6 +44,7 @@
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "Python.Map.executor": "Run",
+    "Python.ProvincesCode.executor": "Run",
     "Python.TickSystem.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
@@ -111,7 +107,47 @@
       <option name="project" value="LOCAL" />
       <updated>1795421615851</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="Merge branch 'main' of https://github.com/Parstorm/NewWorld-Game">
+      <option name="closed" value="true" />
+      <created>1795441995581</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1795441995581</updated>
+    </task>
+    <task id="LOCAL-00005" summary="Tilføjet Provinces.py">
+      <option name="closed" value="true" />
+      <created>1795442404048</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1795442404048</updated>
+    </task>
+    <task id="LOCAL-00006" summary="Tilføjet Provinces.py">
+      <option name="closed" value="true" />
+      <created>1795442441326</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1795442441326</updated>
+    </task>
+    <task id="LOCAL-00007" summary="Rettet ProvincesCode.py så color er fjernet, og alle provincer har BASE_POPULATION">
+      <option name="closed" value="true" />
+      <created>1795466763325</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1795466763325</updated>
+    </task>
+    <task id="LOCAL-00008" summary="Rettet ProvincesCode.py så color er fjernet, og alle provincer har BASE_POPULATION&#10;Tilføjet alle provinser">
+      <option name="closed" value="true" />
+      <created>1795468955510</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1795468955510</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -131,7 +167,12 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="- Lavet ny map&#10;- Har skulle skalere billeder ned for at programmet virker&#10;- Har lavet 2-lags map" />
     <MESSAGE value="polish dokumentet" />
-    <option name="LAST_COMMIT_MESSAGE" value="polish dokumentet" />
+    <MESSAGE value="Merge branch 'main' of https://github.com/Parstorm/NewWorld-Game&#10;&#10;# Conflicts:&#10;#&#9;TickSystem.py&#10;prøver at polsh tick-system dokumentet" />
+    <MESSAGE value="Merge branch 'main' of https://github.com/Parstorm/NewWorld-Game" />
+    <MESSAGE value="Tilføjet Provinces.py" />
+    <MESSAGE value="Rettet ProvincesCode.py så color er fjernet, og alle provincer har BASE_POPULATION" />
+    <MESSAGE value="Rettet ProvincesCode.py så color er fjernet, og alle provincer har BASE_POPULATION&#10;Tilføjet alle provinser" />
+    <option name="LAST_COMMIT_MESSAGE" value="Rettet ProvincesCode.py så color er fjernet, og alle provincer har BASE_POPULATION&#10;Tilføjet alle provinser" />
     <option name="LAST_CHUNK_COMMIT_MESSAGE" value="polish dokumentet" />
   </component>
 </project>
