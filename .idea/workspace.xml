@@ -5,6 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="6dc53a19-5cee-48a2-953a-3c670c23d1c7" name="Changes" comment="Rettet ProvincesCode.py så color er fjernet, og alle provincer har BASE_POPULATION&#10;Tilføjet alle provinser">
+      <change afterPath="$PROJECT_DIR$/Lande.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Colonization.py" beforeDir="false" afterPath="$PROJECT_DIR$/Colonization.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/MAP FARVER4x.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Map final breddere grænser.png" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/Map.py" beforeDir="false" afterPath="$PROJECT_DIR$/Map.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ProvincesCode.py" beforeDir="false" afterPath="$PROJECT_DIR$/ProvincesCode.py" afterDir="false" />
     </list>
@@ -23,9 +27,9 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {}
-}]]></component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {}
+}</component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/Parstorm/NewWorld-Game.git&quot;,
@@ -43,6 +47,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.Colonization.executor": "Run",
     "Python.Map.executor": "Run",
     "Python.ProvincesCode.executor": "Run",
     "Python.TickSystem.executor": "Run",

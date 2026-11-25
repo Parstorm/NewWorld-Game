@@ -3,12 +3,12 @@ import numpy as np
 from pygame.locals import *
 from ProvincesCode import color_to_province  # Importerer opslaget med farver
 
+
 pygame.init()
 
 Screenbredde = 1500
 Screenhojde = 800
 
-clock = pygame.time.Clock()
 screen = pygame.display.set_mode((Screenbredde, Screenhojde))
 
 pic = pygame.image.load("MAP FARVER@videospil2.png").convert()
@@ -39,6 +39,11 @@ def coldet(event):
             print(f"Ressource: {clicked_province.resource}")
             print(f"Befolkning: {clicked_province.population}")
             print(f"Farve (RGB): {clicked_province.color}")
+            print(f"Colonized: {clicked_province.colonized}")
+
+        elif farve == (255, 255, 100) or farve == (100, 60, 60):
+            print("Bjergkæder kan ikke koloniseres. Det er for koldt!")
+
         else:
             print(f"Ingen provins knyttet til farven: {farve}")
     else:
@@ -91,6 +96,5 @@ while running:
     screen.blit(pic2, (map_x, map_y))
 
     pygame.display.flip()
-    clock.tick(60)
 
 pygame.quit()

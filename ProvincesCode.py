@@ -1,6 +1,14 @@
 import random
+import pygame
+
+Screenbredde = 1500
+Screenhojde = 800
+
+pic=pygame.image.load("MAP FARVER@videospil2.png")
+
 
 BASE_POPULATION = 1000
+graenserhavet = set()
 
 class Province():
     def __init__(self, name, color):
@@ -8,6 +16,8 @@ class Province():
         self.color = color
         self.resource = self.random_resource_generator()
         self.population = BASE_POPULATION
+        self.colonized = False
+        self.graenserhavet = graenserhavet
 
     def random_resource_generator(self):
         resource_list = ["Guld", "Træ", "Kul", "Korn", "Husdyr", "Sten"]
@@ -58,14 +68,47 @@ province_colors = {
     "Patagonia": (255, 255, 100)
 }
 
+def getgraenserhavet(pic, color=(255,255,255)):
+    global Screenbredde
+    global Screenhojde
+    Screenbredde, Screenhojde =pic.get_size()
+    global graenserhavet
+    for x in range(Screenbredde):
+        for y in range(Screenhojde):
+            if pic.get_at((x,y))[:3] == (255,255,255):
+                naboer = [
+                (x + 1, y),
+                (x - 1, y),
+                (x, y + 1),
+                (x, y - 1)]
+
+                for nx, ny in naboer:
+                    if 0 <= nx < Screenbredde and 0 <= ny < Screenhojde:
+                        colour = pic.get_at((nx, ny))[:3]
+
+                        if colour != (255,255,255):
+                            graenserhavet.add(colour)
+    return graenserhavet
+
+
+
+
 provinces_list = []
 color_to_province = {}  # Hoved-ordbog til at slå op med RGB-farve
 
+
 def add_province(name):
     color = province_colors.get(name, (255, 255, 255))
+    graenserhavet=getgraenserhavet(pic, color)
+
+    #Tilføjer det der sker når man trykker på en stat man ikke kan kolonisere.
+
+    if color == (255, 255, 100) or color == (100, 60, 60):
+        return
+
     prov = Province(name, color)
     provinces_list.append(prov)
-    color_to_province[color] = prov  # Gemmer objektet med farven som nøgle for ordbog
+    color_to_province[color] = prov # Gemmer objektet med farven som nøgle for ordbog
 
 # Tilføjer alle provinser
 names = [
