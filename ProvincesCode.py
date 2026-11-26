@@ -20,7 +20,7 @@ class Province():
         self.resource = self.random_resource_generator()
         self.population = BASE_POPULATION
         self.colonized = False
-        self.graenserhavet = getgraenserhavet(pic, color)
+        self.graenserhavet = False
 
     def random_resource_generator(self):
         resource_list = ["Guld", "Træ", "Kul", "Korn", "Husdyr", "Sten"]
@@ -71,24 +71,52 @@ province_colors = {
     "Patagonia": (255, 255, 100)
 }
 
-def getgraenserhavet(pic, province_color):
+def find_all_sea_borders(pic):
+
     pixels = pygame.surfarray.array3d(pic)
 
-    # Find alle hav-pixels
-    hav_pixels = np.all(pixels == [255, 255, 255], axis=2)
-
-    # Find alle pixels, der tilhører denne provins
-    province_pixels = np.all(pixels == province_color, axis=2)
-
-    # Undersøg om provinsen har hav ved en af sine fire sider
-    graenser = (
-        np.any(province_pixels[1:, :] & hav_pixels[:-1, :]) or
-        np.any(province_pixels[:-1, :] & hav_pixels[1:, :]) or
-        np.any(province_pixels[:, 1:] & hav_pixels[:, :-1]) or
-        np.any(province_pixels[:, :-1] & hav_pixels[:, 1:])
+    # Find havet
+    hav = (
+        (pixels[:, :, 0] == 255) &
+        (pixels[:, :, 1] == 255) &
+        (pixels[:, :, 2] == 255)
     )
 
-    return graenser
+    # Find pixels ved siden af havet
+    adjacent = np.zeros_like(hav)
+
+    adjacent[1:, :] |= hav[:-1, :]
+    adjacent[:-1, :] |= hav[1:, :]
+    adjacent[:, 1:] |= hav[:, :-1]
+    adjacent[:, :-1] |= hav[:, 1:]
+
+    # Udtræk farverne
+    border = pixels[adjacent]
+
+    # Konverter RGB til ét tal per pixel
+    encoded = (
+        (border[:, 0].astype(np.uint32) << 16) |
+        (border[:, 1].astype(np.uint32) << 8) |
+        border[:, 2].astype(np.uint32)
+    )
+
+    # Find unikke farver
+    unique_colors = np.unique(encoded)
+
+    # Konverter tilbage til RGB
+    return {
+        (
+            int(c >> 16),
+            int((c >> 8) & 255),
+            int(c & 255)
+        )
+        for c in unique_colors
+    }
+
+# Beregn alle havgrænser én gang
+sea_border_colors = find_all_sea_borders(pic)
+
+
 
 provinces_list = []
 color_to_province = {}  # Hoved-ordbog til at slå op med RGB-farve
@@ -120,3 +148,10 @@ names = [
 
 for name in names:
     add_province(name)
+
+# Beregn havgrænser for alle provinser
+sea_border_colors = find_all_sea_borders(pic)
+
+# Registrer havgrænser på alle Province-objekter
+for province in provinces_list:
+    province.graenserhavet = province.color in sea_border_colors

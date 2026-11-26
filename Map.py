@@ -1,7 +1,26 @@
 import pygame
 from ProvincesCode import color_to_province  # Importerer opslaget med farver
+from Col_og_provinfo_ui import UNMTPUT
+from ProvincesCode import find_all_sea_borders
+from Loading_Screen import Loadingscreen
 
+#### TEST DEL ####
+import time
 
+start = time.perf_counter()
+
+pic = pygame.image.load("MAP FARVER@videospil2.png")
+
+print("Kort indlæsning:", round(time.perf_counter() - start, 3), "sekunder")
+
+start = time.perf_counter()
+
+sea_border_colors = find_all_sea_borders(pic)
+
+print("Havgrænser:", round(time.perf_counter() - start, 3), "sekunder")
+####
+
+#### SSOT ####
 pygame.init()
 
 Screenbredde = 1500
@@ -11,20 +30,36 @@ Havetsfarve=(255, 255, 255)
 
 screen = pygame.display.set_mode((Screenbredde, Screenhojde))
 
+### LOADING ###
+
+loading_screen = Loadingscreen()
+
+screen.blit(Loadingscreen().image, screen.fill((0, 0, 0)))
+pygame.display.flip()
+
+#######
+
+### FLERE SSOT DEFINTIONER OG BILLED IMPORTERTING SAMT SKALERING ###
+
 pic = pygame.image.load("MAP FARVER@videospil2.png").convert()
 pic2 = pygame.image.load("Map final breddere grænser@videospil2.png").convert()
 
-maph = 4800
-mapb = 3200
+maph = 2400
+mapb = 1800
+
 pic = pygame.transform.scale(pic, (mapb, maph))
 pic2 = pygame.transform.scale(pic2, (mapb, maph))
 
 map_x = -250
 map_y = -150
 
+########
+
+### Colour_detector ###
 
 # Funktion der tjekker farven ved klik og finder provinsen
 def coldet(event):
+
     x = event.pos[0] - map_x
     y = event.pos[1] - map_y
 
@@ -57,6 +92,7 @@ def coldet(event):
     else:
         print("Du klikker udenfor")
 
+### Rykke billedet funktioner ###
 
 # flytte funktioner
 def down():
@@ -82,8 +118,15 @@ def venstre():
     map_x += 200
     if map_x > 0: map_x = 0
 
+#####
 
-# Main loop
+#### Loading ####
+
+Loading=True
+
+
+##### Main loop ####
+
 running = True
 while running:
     for event in pygame.event.get():
@@ -100,8 +143,10 @@ while running:
             if event.key == pygame.K_LEFT: venstre()
 
     screen.fill((0, 0, 0))
+    screen.blit(Loadingscreen().image, screen.fill((0, 0, 0)))
     screen.blit(pic, (map_x, map_y))
     screen.blit(pic2, (map_x, map_y))
+    screen.blit(UNMTPUT().image, (100,200))
 
     pygame.display.flip()
 

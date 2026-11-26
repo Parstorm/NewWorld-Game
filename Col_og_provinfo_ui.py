@@ -4,9 +4,16 @@ import pygame
 
 #1 - Selve mekanismen
 
-class Landcolonization:
+
+
+
+class UNMTPUT(pygame.sprite.Sprite):
     def __init__(self):
-        self.
+        super().__init__()
+        self.image = pygame.image.load("UI naar man trykker på uncolonized tile.png")
+        self.rect = self.image.get_rect()
+
+
 
 
 #2 - Regler
