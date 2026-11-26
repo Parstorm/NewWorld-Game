@@ -5,14 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="6dc53a19-5cee-48a2-953a-3c670c23d1c7" name="Changes" comment="Addet check om det grænser havet&#10;&#10;addet         self.colonized = False&#10;        self.graenserhavet = graenserhavet&#10;        &#10;addet colonization.py og lande.py">
-      <change afterPath="$PROJECT_DIR$/Loading_Screen.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/UI naar man trykker på uncolonized tile.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/loadingscreenddu.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Colonization.py" beforeDir="false" afterPath="$PROJECT_DIR$/Col_og_provinfo_ui.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Economy.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Lande.py" beforeDir="false" afterPath="$PROJECT_DIR$/Lande.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Map.py" beforeDir="false" afterPath="$PROJECT_DIR$/Map.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ProvincesCode.py" beforeDir="false" afterPath="$PROJECT_DIR$/ProvincesCode.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/TickSystem.py" beforeDir="false" afterPath="$PROJECT_DIR$/TickSystem.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
