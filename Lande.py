@@ -11,7 +11,7 @@ class Lande():
         
 
 landfarver={
-    "Danmark": (200, 16, 46),
+    "Denmark": (200, 16, 46),
     "Portugal": (4, 106, 56),
     "England": (231, 84, 128),
     "Spain": (246, 181, 17),
