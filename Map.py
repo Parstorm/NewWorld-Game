@@ -1,10 +1,12 @@
 import pygame
-from ProvincesCode import color_to_province  # Importerer opslaget med farver
-from Col_og_provinfo_ui import UNMTPUT
 from ProvincesCode import find_all_sea_borders
 from Loading_Screen import Loadingscreen
+from Col_og_provinfo_ui import UNMTPUT, UNCOL_tileinfoboks
+from ProvincesCode import color_to_province
 
-#### TEST DEL ####
+
+
+#### LOADING TID TEST DEL ####
 import time
 
 start = time.perf_counter()
@@ -53,11 +55,12 @@ pic2 = pygame.transform.scale(pic2, (mapb, maph))
 map_x = -250
 map_y = -150
 
+uncolonized_button = UNMTPUT()
+
 ########
 
 ### Colour_detector ###
 
-# Funktion der tjekker farven ved klik og finder provinsen
 def coldet(event):
 
     x = event.pos[0] - map_x
@@ -91,6 +94,7 @@ def coldet(event):
             print(f"Ingen provins knyttet til farven: {farve}")
     else:
         print("Du klikker udenfor")
+
 
 ### Rykke billedet funktioner ###
 
@@ -135,6 +139,7 @@ while running:
 
         if event.type == pygame.MOUSEBUTTONDOWN:
             coldet(event)
+            UNCOL_tileinfoboks(event, uncolonized_button)
 
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_DOWN: down()
@@ -142,11 +147,14 @@ while running:
             if event.key == pygame.K_RIGHT: hojre()
             if event.key == pygame.K_LEFT: venstre()
 
+
+
     screen.fill((0, 0, 0))
     screen.blit(Loadingscreen().image, screen.fill((0, 0, 0)))
     screen.blit(pic, (map_x, map_y))
     screen.blit(pic2, (map_x, map_y))
-    screen.blit(UNMTPUT().image, (100,200))
+    screen.blit(uncolonized_button.image, uncolonized_button.rect)
+    screen.blit(uncolonized_button.image2, uncolonized_button.rect2)
 
     pygame.display.flip()
 

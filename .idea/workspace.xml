@@ -5,9 +5,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="6dc53a19-5cee-48a2-953a-3c670c23d1c7" name="Changes" comment="Addet check om det grænser havet&#10;&#10;addet         self.colonized = False&#10;        self.graenserhavet = graenserhavet&#10;        &#10;addet colonization.py og lande.py">
-      <change afterPath="$PROJECT_DIR$/Economy.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Lande.py" beforeDir="false" afterPath="$PROJECT_DIR$/Lande.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/TickSystem.py" beforeDir="false" afterPath="$PROJECT_DIR$/TickSystem.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/COLONIZEKNAP.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Color_detection.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/NewWorld.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/NewWorld.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Col_og_provinfo_ui.py" beforeDir="false" afterPath="$PROJECT_DIR$/Col_og_provinfo_ui.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Economy.py" beforeDir="false" afterPath="$PROJECT_DIR$/Economy.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Map.py" beforeDir="false" afterPath="$PROJECT_DIR$/Map.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -41,29 +45,30 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;Python.Colonization.executor&quot;: &quot;Run&quot;,
-    &quot;Python.Map.executor&quot;: &quot;Run&quot;,
-    &quot;Python.ProvincesCode.executor&quot;: &quot;Run&quot;,
-    &quot;Python.TickSystem.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/axsew/PycharmProjects/NewWorld&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.Colonization.executor": "Run",
+    "Python.Economy.executor": "Run",
+    "Python.Map.executor": "Run",
+    "Python.ProvincesCode.executor": "Run",
+    "Python.TickSystem.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "main",
+    "last_opened_file_path": "C:/Users/axsew/PycharmProjects/NewWorld",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\axsew\PycharmProjects\NewWorld" />
