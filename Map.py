@@ -4,7 +4,8 @@ from Loading_Screen import Loadingscreen
 from Col_og_provinfo_ui import UNMTPUT, UNCOL_tileinfoboks
 from ProvincesCode import color_to_province
 
-
+# 1. Importér økonomimodulet
+from Economy import Economy
 
 #### LOADING TID TEST DEL ####
 import time
@@ -28,9 +29,23 @@ pygame.init()
 Screenbredde = 1500
 Screenhojde = 800
 
-Havetsfarve=(255, 255, 255)
+Havetsfarve = (255, 255, 255)
 
 screen = pygame.display.set_mode((Screenbredde, Screenhojde))
+
+# Sæt klokken op til at styre FPS (60 FPS)
+clock = pygame.time.Clock()
+
+### 2. INITIALISER ØKONOMI OG PLAYER PROVINCES ###
+player_economy = Economy()
+player_provinces = []  # Liste til de provinser spilleren ejer
+
+# Opret et custom event til vores tick-system (hvert 5. sekund = 5000 ms)
+ECONOMY_TICK = pygame.USEREVENT + 1
+pygame.time.set_timer(ECONOMY_TICK, 5000)
+
+print(f"Start Treasury: {player_economy.treasury} coins.")
+
 
 ### LOADING ###
 
@@ -84,8 +99,10 @@ def coldet(event):
             else:
                 print("Ingen Hav")
 
-
-
+            # Tilføj provinsen til spilleren, når der klikkes på den
+            if clicked_province not in player_provinces:
+                player_provinces.append(clicked_province)
+                print(f"-> {clicked_province.name} has been added to your provinces!")
 
         elif farve == (255, 255, 100) or farve == (100, 60, 60):
             print("Bjergkæder kan ikke koloniseres. Det er for koldt!")
@@ -98,7 +115,6 @@ def coldet(event):
 
 ### Rykke billedet funktioner ###
 
-# flytte funktioner
 def down():
     global map_y
     map_y -= 200
@@ -126,7 +142,7 @@ def venstre():
 
 #### Loading ####
 
-Loading=True
+Loading = True
 
 
 ##### Main loop ####
@@ -136,6 +152,13 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
+
+        # Lyt efter vores economy tick event hvert 5. sekund
+        if event.type == ECONOMY_TICK:
+            earned = player_economy.process_tick(player_provinces)
+            print(f"--- TICK (5 seconds passed) ---")
+            print(f"Income {len(player_provinces)} provinces: {earned} coins.")
+            print(f"New Treasury: {player_economy.treasury} coins.")
 
         if event.type == pygame.MOUSEBUTTONDOWN:
             coldet(event)
@@ -147,8 +170,6 @@ while running:
             if event.key == pygame.K_RIGHT: hojre()
             if event.key == pygame.K_LEFT: venstre()
 
-
-
     screen.fill((0, 0, 0))
     screen.blit(Loadingscreen().image, screen.fill((0, 0, 0)))
     screen.blit(pic, (map_x, map_y))
@@ -157,5 +178,8 @@ while running:
     screen.blit(uncolonized_button.image2, uncolonized_button.rect2)
 
     pygame.display.flip()
+
+    # Begræns spillet til stabilt 60 FPS
+    clock.tick(60)
 
 pygame.quit()

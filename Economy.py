@@ -14,7 +14,7 @@ class Economy:
         self.treasury = 500  #start penge
 
 
-    def calculate_tick_income(self, player_provinces):
+    def calculate_income(self, player_provinces):
         #Beregner hvor mange penge spilleren tjener på et tick
         #baseret på ressourcerne i de provinser, de ejer (defineret i et andet modul).
         total_income = 0
@@ -26,8 +26,8 @@ class Economy:
 
         return total_income
 
-    def process_turn(self, player_provinces):
+    def process_tick(self, player_provinces):
         # Trækker eller lægger til treasury og returnerer det tjente beløb.
-        income = self.calculate_tick_income(player_provinces)
+        income = self.calculate_income(player_provinces)
         self.treasury += income
         return income
