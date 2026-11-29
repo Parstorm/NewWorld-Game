@@ -23,7 +23,7 @@ class Province():
         self.graenserhavet = False
 
     def random_resource_generator(self):
-        resource_list = ["Guld", "Træ", "Kul", "Korn", "Husdyr", "Sten"]
+        resource_list = ["Gold", "Timber", "Coal", "Grain", "Livestock", "Stone"]
         return random.choice(resource_list)
 
 province_colors = {

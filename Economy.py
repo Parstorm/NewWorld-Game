@@ -1,35 +1,33 @@
 # Sælgepriser for hvert ressource
 RESOURCE_PRICES = {
-    "Guld": 50,
-    "Træ": 10,
-    "Kul": 15,
-    "Korn": 5,
-    "Husdyr": 20,
-    "Sten": 5
+    "Gold": 50,
+    "Timber": 10,
+    "Coal": 15,
+    "Grain": 5,
+    "Livestock": 20,
+    "Stone": 5
 }
 
 
 class Economy:
     def __init__(self):
-        self.treasury = 500  #start penge
-
+        self.treasury = 500  # start penge
 
     def calculate_income(self, player_provinces):
-        #Beregner hvor mange penge spilleren tjener på et tick
-        #baseret på ressourcerne i de provinser, de ejer (defineret i et andet modul).
         total_income = 0
-
         for province in player_provinces:
-            # Hent prisen for provinsens ressource (hvis den findes)
             price = RESOURCE_PRICES.get(province.resource, 0)
             total_income += price
-
         return total_income
 
     def process_tick(self, player_provinces):
-        # Trækker eller lægger til treasury og returnerer det tjente beløb.
         income = self.calculate_income(player_provinces)
         self.treasury += income
-
         return income
 
+    # Ny metode til at betale for kolonisering
+    def spend(self, amount):
+        if self.treasury >= amount:
+            self.treasury -= amount
+            return True  # Betaling gennemført
+        return False # Ikke nok penge

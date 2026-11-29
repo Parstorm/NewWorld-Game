@@ -3,8 +3,6 @@ import numpy as np
 #Denne fil fordeles i dele:
 
 
-
-
 #1 - Selve mekanismen
 
 #KOLONISATION

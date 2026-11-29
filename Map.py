@@ -12,6 +12,8 @@ import time
 
 start = time.perf_counter()
 
+selected_province = None
+
 pic = pygame.image.load("Lo fi map design/MAP FARVER@videospil2.png")
 
 print("Kort indlæsning:", round(time.perf_counter() - start, 3), "sekunder")
@@ -39,8 +41,6 @@ clock = pygame.time.Clock()
 ### 2. INITIALISER ØKONOMI OG PLAYER PROVINCES ###
 player_economy = Economy()
 player_provinces = []  # Liste til de provinser spilleren ejer
-
-selected_province = None
 
 # Opret et custom event til vores tick-system (hvert 5. sekund = 5000 ms)
 ECONOMY_TICK = pygame.USEREVENT + 1
@@ -91,6 +91,8 @@ def coldet(event):
         clicked_province = color_to_province.get(farve)
 
         if clicked_province:
+            selected_province = clicked_province  # Gemmer den provins der blev klikket på!
+            print(f"Valgt provins: {selected_province.name}")
 
             print(f"Navn: {clicked_province.name}")
             print(f"Ressource: {clicked_province.resource}")
@@ -126,8 +128,10 @@ def coldet(event):
 
 player_country = lande["Denmark"]
 
-def colonize_province():
+COLONIZATION_COST = 500  # Fast pris for at kolonisere
 
+
+def colonize_province():
     global selected_province
 
     print("Colonization function started")
@@ -142,11 +146,26 @@ def colonize_province():
         print("Province already colonized!")
         return
 
+    # 1. Tjek om spilleren har nok penge i statskassen
+    if player_economy.treasury < COLONIZATION_COST:
+        print(
+            f"IKKE NOK PENGE! Det koster {COLONIZATION_COST} coins at kolonisere, men du har kun {player_economy.treasury}.")
+        # Her kan du evt. vise en besked på skærmen til spilleren i fremtiden
+        return
+
+    # 2. Træk pengene fra statskassen
+    player_economy.treasury -= COLONIZATION_COST
+    print(f"Betalt {COLONIZATION_COST} coins. Ny statskasse: {player_economy.treasury} coins.")
+
     # Colonize province
     selected_province.colonized = True
 
     # Give province to player's country
     player_country.tilfoej_provins(selected_province)
+
+    # 3. Tilføj til player_provinces, så den begynder at generere indtægt ved ticks
+    if selected_province not in player_provinces:
+        player_provinces.append(selected_province)
 
     selected_province.owner = player_country.navn
 
@@ -176,7 +195,7 @@ def colonize_province():
 
     print("Colonization completed!")
 
-### Rykke billedet funktioner ###
+## Rykke billedet funktioner ##
 
 def down():
     global map_y
