@@ -1,18 +1,18 @@
 import pygame
 from ProvincesCode import find_all_sea_borders
 from Loading_Screen import Loadingscreen
-from Col_og_provinfo_ui import UNMTPUT, UNCOL_tileinfoboks
+from Colonization_og_province_info_ui import UNMTPUT
 from ProvincesCode import color_to_province
-
-# 1. Importér økonomimodulet
+import numpy as np
 from Economy import Economy
+from Lande import lande, landfarver
 
 #### LOADING TID TEST DEL ####
 import time
 
 start = time.perf_counter()
 
-pic = pygame.image.load("MAP FARVER@videospil2.png")
+pic = pygame.image.load("Lo fi map design/MAP FARVER@videospil2.png")
 
 print("Kort indlæsning:", round(time.perf_counter() - start, 3), "sekunder")
 
@@ -40,6 +40,8 @@ clock = pygame.time.Clock()
 player_economy = Economy()
 player_provinces = []  # Liste til de provinser spilleren ejer
 
+selected_province = None
+
 # Opret et custom event til vores tick-system (hvert 5. sekund = 5000 ms)
 ECONOMY_TICK = pygame.USEREVENT + 1
 pygame.time.set_timer(ECONOMY_TICK, 5000)
@@ -58,7 +60,7 @@ pygame.display.flip()
 
 ### FLERE SSOT DEFINTIONER OG BILLED IMPORTERTING SAMT SKALERING ###
 
-pic = pygame.image.load("MAP FARVER@videospil2.png").convert()
+pic = pygame.image.load("Lo fi map design/MAP FARVER@videospil2.png").convert()
 pic2 = pygame.image.load("Map final breddere grænser@videospil2.png").convert()
 
 maph = 2400
@@ -66,6 +68,7 @@ mapb = 1800
 
 pic = pygame.transform.scale(pic, (mapb, maph))
 pic2 = pygame.transform.scale(pic2, (mapb, maph))
+pic3=pic2.copy()
 
 map_x = -250
 map_y = -150
@@ -77,7 +80,7 @@ uncolonized_button = UNMTPUT()
 ### Colour_detector ###
 
 def coldet(event):
-
+    global selected_province
     x = event.pos[0] - map_x
     y = event.pos[1] - map_y
 
@@ -88,21 +91,28 @@ def coldet(event):
         clicked_province = color_to_province.get(farve)
 
         if clicked_province:
+
             print(f"Navn: {clicked_province.name}")
             print(f"Ressource: {clicked_province.resource}")
             print(f"Befolkning: {clicked_province.population}")
             print(f"Farve (RGB): {clicked_province.color}")
             print(f"Colonized: {clicked_province.colonized}")
 
+            if clicked_province.colonized == False:
+                print("Ukoloniseret provins!")
+
+                selected_province=clicked_province
+                uncolonized_button.show = True
+
+            else:
+                print("Provinsen er allerede koloniseret!")
+
+                uncolonized_button.show = False
+
             if clicked_province.graenserhavet:
                 print("Havn")
             else:
                 print("Ingen Hav")
-
-            # Tilføj provinsen til spilleren, når der klikkes på den
-            if clicked_province not in player_provinces:
-                player_provinces.append(clicked_province)
-                print(f"-> {clicked_province.name} has been added to your provinces!")
 
         elif farve == (255, 255, 100) or farve == (100, 60, 60):
             print("Bjergkæder kan ikke koloniseres. Det er for koldt!")
@@ -112,6 +122,59 @@ def coldet(event):
     else:
         print("Du klikker udenfor")
 
+###colonization
+
+player_country = lande["Denmark"]
+
+def colonize_province():
+
+    global selected_province
+
+    print("Colonization function started")
+
+    if selected_province is None:
+        print("ERROR: No province selected!")
+        return
+
+    print("Selected province:", selected_province.name)
+
+    if selected_province.colonized:
+        print("Province already colonized!")
+        return
+
+    # Colonize province
+    selected_province.colonized = True
+
+    # Give province to player's country
+    player_country.tilfoej_provins(selected_province)
+
+    selected_province.owner = player_country.navn
+
+    print("Province ownership updated!")
+
+    # Recolor province
+    original_pixels = pygame.surfarray.array3d(pic)
+    display_pixels = pygame.surfarray.pixels3d(pic3)
+
+    mask = np.all(
+        original_pixels == selected_province.color,
+        axis=2
+    )
+
+    print("Pixels found:", np.count_nonzero(mask))
+
+    display_pixels[mask] = player_country.farve
+
+    del display_pixels
+
+    print("Province recolored!")
+
+    # Hide UI
+    uncolonized_button.show = False
+
+    selected_province = None
+
+    print("Colonization completed!")
 
 ### Rykke billedet funktioner ###
 
@@ -149,9 +212,12 @@ Loading = True
 
 running = True
 while running:
+
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
+
+
 
         # Lyt efter vores economy tick event hvert 5. sekund
         if event.type == ECONOMY_TICK:
@@ -161,8 +227,17 @@ while running:
             print(f"New Treasury: {player_economy.treasury} coins.")
 
         if event.type == pygame.MOUSEBUTTONDOWN:
-            coldet(event)
-            UNCOL_tileinfoboks(event, uncolonized_button)
+            if uncolonized_button.show and uncolonized_button.rect2.collidepoint(event.pos):
+                print("COLONIZE BUTTON PRESSED!")
+                colonize_province()
+
+            elif uncolonized_button.show and uncolonized_button.rect3.collidepoint(event.pos):
+                print("CLOSE BUTTON PRESSED!")
+                uncolonized_button.show = False
+                selected_province = None
+
+            else:
+                coldet(event)
 
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_DOWN: down()
@@ -172,10 +247,16 @@ while running:
 
     screen.fill((0, 0, 0))
     screen.blit(Loadingscreen().image, screen.fill((0, 0, 0)))
-    screen.blit(pic, (map_x, map_y))
-    screen.blit(pic2, (map_x, map_y))
-    screen.blit(uncolonized_button.image, uncolonized_button.rect)
-    screen.blit(uncolonized_button.image2, uncolonized_button.rect2)
+    screen.blit(pic3, (map_x, map_y))
+
+    if uncolonized_button.show:
+        screen.blit(uncolonized_button.image2, uncolonized_button.rect2)
+        screen.blit(uncolonized_button.image, uncolonized_button.rect)
+        screen.blit(uncolonized_button.image3, uncolonized_button.rect3)
+
+
+#        if event.type == pygame.MOUSEBUTTONDOWN:
+
 
     pygame.display.flip()
 

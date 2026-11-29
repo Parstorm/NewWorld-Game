@@ -1,0 +1,95 @@
+#DENNE FIL BRUGES IKKE#
+
+
+import pygame
+from Colonization_og_province_info_ui import UNMTPUT
+from ProvincesCode import color_to_province
+
+player_provinces = []
+
+Screenbredde = 1500
+Screenhojde = 800
+
+pic = pygame.image.load("Lo fi map design/MAP FARVER@videospil2.png").convert()
+pic2 = pygame.image.load("Map final breddere grænser@videospil2.png").convert()
+
+maph = 2400
+mapb = 1800
+
+pic = pygame.transform.scale(pic, (mapb, maph))
+pic2 = pygame.transform.scale(pic2, (mapb, maph))
+
+map_x = -250
+map_y = -150
+
+uncolonized_button=UNMTPUT()
+
+### Colour_detector ###
+
+def coldet(event):
+
+    x = event.pos[0] - map_x
+    y = event.pos[1] - map_y
+
+    if 0 <= x < pic2.get_width() and 0 <= y < pic2.get_height():
+        farve = tuple(pic.get_at((x, y))[:3])
+
+        # Slår farven op i vores ordbog fra Province.py
+        clicked_province = color_to_province.get(farve)
+
+        if clicked_province:
+
+            print(f"Navn: {clicked_province.name}")
+            print(f"Ressource: {clicked_province.resource}")
+            print(f"Befolkning: {clicked_province.population}")
+            print(f"Farve (RGB): {clicked_province.color}")
+            print(f"Colonized: {clicked_province.colonized}")
+
+            if clicked_province.colonized == False:
+                print("Ukoloniseret provins!")
+
+                uncolonized_button.show = True
+
+            else:
+                print("Provinsen er allerede koloniseret!")
+
+                uncolonized_button.show = False
+
+            if clicked_province.graenserhavet:
+                print("Havn")
+            else:
+                print("Ingen Hav")
+
+        elif farve == (255, 255, 100) or farve == (100, 60, 60):
+            print("Bjergkæder kan ikke koloniseres. Det er for koldt!")
+
+        else:
+            print(f"Ingen provins knyttet til farven: {farve}")
+    else:
+        print("Du klikker udenfor")
+
+
+### Rykke billedet funktioner ###
+
+def down():
+    global map_y
+    map_y -= 200
+    if map_y < -(maph - Screenhojde): map_y = -(maph - Screenhojde)
+
+
+def up():
+    global map_y
+    map_y += 200
+    if map_y > 0: map_y = 0
+
+
+def hojre():
+    global map_x
+    map_x -= 200
+    if map_x < -(mapb - Screenbredde): map_x = -(mapb - Screenbredde)
+
+
+def venstre():
+    global map_x
+    map_x += 200
+    if map_x > 0: map_x = 0

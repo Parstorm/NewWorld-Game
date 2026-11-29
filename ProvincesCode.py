@@ -6,7 +6,7 @@ Screenbredde = 1500
 Screenhojde = 800
 
 
-pic=pygame.image.load("MAP FARVER@videospil2.png")
+pic=pygame.image.load("Lo fi map design/MAP FARVER@videospil2.png")
 
 
 BASE_POPULATION = 1000

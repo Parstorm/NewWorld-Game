@@ -30,4 +30,6 @@ class Economy:
         # Trækker eller lægger til treasury og returnerer det tjente beløb.
         income = self.calculate_income(player_provinces)
         self.treasury += income
+
         return income
+
