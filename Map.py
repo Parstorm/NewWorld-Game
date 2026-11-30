@@ -6,6 +6,7 @@ from ProvincesCode import color_to_province
 import numpy as np
 from Economy import Economy
 from Lande import lande, landfarver
+from Intro_Video import introvideo
 
 #### LOADING TID TEST DEL ####
 import time
@@ -33,7 +34,13 @@ Screenhojde = 800
 
 Havetsfarve = (255, 255, 255)
 
+
 screen = pygame.display.set_mode((Screenbredde, Screenhojde))
+
+
+introvideo(screen, "DDU_video_intro.mp4")
+
+
 
 # Sæt klokken op til at styre FPS (60 FPS)
 clock = pygame.time.Clock()
