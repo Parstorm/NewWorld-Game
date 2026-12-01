@@ -4,9 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6dc53a19-5cee-48a2-953a-3c670c23d1c7" name="Changes" comment="Merge remote-tracking branch 'refs/remotes/origin/main'&#10;&#10;# Conflicts:&#10;#&#9;.idea/workspace.xml&#10;&#10;Indsættet UI bjælken som viser penge">
+    <list default="true" id="6dc53a19-5cee-48a2-953a-3c670c23d1c7" name="Changes" comment="Tilføjet tal for resten af UI-bjælken så man kan se hvilke ressourcer man har">
+      <change afterPath="$PROJECT_DIR$/Gui elemnter/event_knap.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Gui elemnter/event_papir.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Colonization_og_province_info_ui.py" beforeDir="false" afterPath="$PROJECT_DIR$/Colonization_og_province_info_ui.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Map.py" beforeDir="false" afterPath="$PROJECT_DIR$/Map.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ProvincesCode.py" beforeDir="false" afterPath="$PROJECT_DIR$/ProvincesCode.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -174,7 +177,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795777905501</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="Tilføjet tal for resten af UI-bjælken så man kan se hvilke ressourcer man har">
+      <option name="closed" value="true" />
+      <created>1796130824880</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1796130824880</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -201,7 +212,8 @@
     <MESSAGE value="Rettet ProvincesCode.py så color er fjernet, og alle provincer har BASE_POPULATION&#10;Tilføjet alle provinser" />
     <MESSAGE value="Addet check om det grænser havet&#10;&#10;addet         self.colonized = False&#10;        self.graenserhavet = graenserhavet&#10;        &#10;addet colonization.py og lande.py" />
     <MESSAGE value="Lavet economy.py, som sælger ressourcer, modulet skal udnytter et ticksystem lavet i map.py.&#10;Map.py printer statskassen for hvert tick (5 sekunder), og tjekker om hvor meget man tjener baseret på sine provinsers ressourcer" />
-    <option name="LAST_COMMIT_MESSAGE" value="Lavet economy.py, som sælger ressourcer, modulet skal udnytter et ticksystem lavet i map.py.&#10;Map.py printer statskassen for hvert tick (5 sekunder), og tjekker om hvor meget man tjener baseret på sine provinsers ressourcer" />
+    <MESSAGE value="Tilføjet tal for resten af UI-bjælken så man kan se hvilke ressourcer man har" />
+    <option name="LAST_COMMIT_MESSAGE" value="Tilføjet tal for resten af UI-bjælken så man kan se hvilke ressourcer man har" />
     <option name="LAST_CHUNK_COMMIT_MESSAGE" value="polish dokumentet" />
   </component>
 </project>

@@ -40,6 +40,30 @@ class UNMTPUT(pygame.sprite.Sprite):
         self.rect_bjaelke = self.image_bjaelke.get_rect()
         self.rect_bjaelke.topleft = (0, 0)  # Placeres øverst på skærmen
 
+class EventUI(pygame.sprite.Sprite):
+    def __init__(self):
+        super().__init__()
+
+        # Papiret hvor event-teksten skal stå
+        self.image_papir = pygame.image.load("Gui elemnter/event_papir.png").convert_alpha()
+        self.image_papir = pygame.transform.scale(self.image_papir, (500, 600))  # Skaler efter behov
+        self.rect_papir = self.image_papir.get_rect()
+        self.rect_papir.topleft = (500, 100)  # Centreret på skærmen
+
+        # Svarknap 1 (til event_knap.png)
+        self.image_knap1 = pygame.image.load("Gui elemnter/event_knap.png").convert_alpha()
+        self.image_knap1 = pygame.transform.scale(self.image_knap1, (300, 60))
+        self.rect_knap1 = self.image_knap1.get_rect()
+        self.rect_knap1.topleft = (600, 500)
+
+        # Svarknap 2 (hvis der skal være to valgmuligheder)
+        self.image_knap2 = pygame.image.load("Gui elemnter/event_knap.png").convert_alpha()
+        self.image_knap2 = pygame.transform.scale(self.image_knap2, (300, 60))
+        self.rect_knap2 = self.image_knap2.get_rect()
+        self.rect_knap2.topleft = (600, 580)
+
+        self.show = False
+        self.current_event = None
 
 #2 - Regler
 

@@ -7,6 +7,8 @@ import numpy as np
 from Economy import Economy
 from Lande import lande, landfarver
 from Intro_Video import introvideo
+from Colonization_og_province_info_ui import EventUI
+import random
 
 #### LOADING TID TEST DEL ####
 import time
@@ -41,7 +43,7 @@ Havetsfarve = (255, 255, 255)
 screen = pygame.display.set_mode((Screenbredde, Screenhojde))
 
 #INTRO VIDEO SPILLES MED DENNE
-#introvideo(screen, "DDU_video_intro.mp4")
+# introvideo(screen, "DDU_video_intro.mp4")
 
 # Sæt klokken op til at styre FPS (60 FPS)
 clock = pygame.time.Clock()
@@ -58,6 +60,50 @@ resource_counts = {}
 for province in player_provinces:
     res = province.resource
     resource_counts[res] = resource_counts.get(res, 0) + 1
+
+event_ui = EventUI()
+
+def draw_text_multiline(surface, text, font, color, rect, line_spacing=5):
+    #Funktion til at bryde tekst op i flere linjer, så den passer på papiret
+    words = text.split(' ')
+    lines = []
+    current_line = ""
+
+    for word in words:
+        test_line = current_line + word + " "
+        if font.size(test_line)[0] < rect.width - 40:  # 40 pixels margin
+            current_line = test_line
+        else:
+            lines.append(current_line)
+            current_line = word + " "
+    lines.append(current_line)
+
+    y = rect.y + 40  # Start-y med lidt top-margin
+    for line in lines:
+        text_surface = font.render(line, True, color)
+        surface.blit(text_surface, (rect.x + 30, y))  # 30 pixels venstre-margin
+        y += font.get_height() + line_spacing
+
+
+if event_ui.show:
+    # 1. Tegn papiret
+    screen.blit(event_ui.image_papir, event_ui.rect_papir)
+
+    # 2. Skriv selve event-teksten ovenpå papiret
+    event_beskrivelse = "Guldfeber! En gruppe eventyrere har fundet guld i modne provinser. Markedet boomer, men inflationen truer."
+    draw_text_multiline(screen, event_beskrivelse, font, (50, 40, 30), event_ui.rect_papir)
+
+    # 3. Tegn knapperne
+    screen.blit(event_ui.image_knap1, event_ui.rect_knap1)
+    screen.blit(event_ui.image_knap2, event_ui.rect_knap2)
+
+    # 4. Skriv tekst PÅ knapperne
+    knap1_tekst = font.render("Beskat guldet (+100 $)", True, (255, 255, 255))
+    knap2_tekst = font.render("Ignorer hændeselsen", True, (255, 255, 255))
+
+    # Placer teksten midt på knapperne
+    screen.blit(knap1_tekst, (event_ui.rect_knap1.x + 20, event_ui.rect_knap1.y + 15))
+    screen.blit(knap2_tekst, (event_ui.rect_knap2.x + 20, event_ui.rect_knap2.y + 15))
 
 # Opret et custom event til vores tick-system (hvert 5. sekund = 5000 ms)
 ECONOMY_TICK = pygame.USEREVENT + 1
@@ -255,14 +301,28 @@ while running:
 
 
 
-        # Lyt efter vores economy tick event hvert 5. sekund
+        # Lyt efter vores economy tick event hvert 5. sekund og giver en chance for et event opstår
         if event.type == ECONOMY_TICK:
             earned = player_economy.process_tick(player_provinces)
             print(f"--- TICK (5 seconds passed) ---")
             print(f"Income {len(player_provinces)} provinces: {earned} $.")
             print(f"New Treasury: {player_economy.treasury} $.")
 
+            # 20% chance for at et event dukker op (hvis der ikke allerede er et åbent)
+            if not event_ui.show and random.random() < 0.20:
+                event_ui.show = True
+                print("ET EVENT ER OPSTÅET!")
+
         if event.type == pygame.MOUSEBUTTONDOWN:
+            if event_ui.show:
+                if event_ui.rect_knap1.collidepoint(event.pos):
+                    print("Valg 1 valgt!")
+                    player_economy.treasury += 100  # Eksempel på effekt
+                    event_ui.show = False
+                elif event_ui.rect_knap2.collidepoint(event.pos):
+                    print("Valg 2 valgt!")
+                    event_ui.show = False
+
             if uncolonized_button.show and uncolonized_button.rect2.collidepoint(event.pos):
                 print("COLONIZE BUTTON PRESSED!")
                 colonize_province()
@@ -280,6 +340,8 @@ while running:
             if event.key == pygame.K_UP: up()
             if event.key == pygame.K_RIGHT: hojre()
             if event.key == pygame.K_LEFT: venstre()
+            if event.key == pygame.K_e:
+                event_ui.show = True
 
     screen.fill((0, 0, 0))
     screen.blit(Loadingscreen().image, screen.fill((0, 0, 0)))
