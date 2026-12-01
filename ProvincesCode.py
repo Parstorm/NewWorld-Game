@@ -128,7 +128,7 @@ def add_province(name):
 
     #Tilføjer det der sker når man trykker på en stat man ikke kan kolonisere.
 
-    if color == (255, 255, 100) or color == (100, 60, 60):
+    if color == (100, 60, 60):
         return
 
     prov = Province(name, color)

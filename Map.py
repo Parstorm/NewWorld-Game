@@ -38,13 +38,10 @@ Screenhojde = 800
 
 Havetsfarve = (255, 255, 255)
 
-
 screen = pygame.display.set_mode((Screenbredde, Screenhojde))
 
-
-introvideo(screen, "DDU_video_intro.mp4")
-
-
+#INTRO VIDEO SPILLES MED DENNE
+#introvideo(screen, "DDU_video_intro.mp4")
 
 # Sæt klokken op til at styre FPS (60 FPS)
 clock = pygame.time.Clock()
@@ -53,9 +50,18 @@ clock = pygame.time.Clock()
 player_economy = Economy()
 player_provinces = []  # Liste til de provinser spilleren ejer
 
+# Udregn samlet befolkning
+total_population = sum(province.population for province in player_provinces)
+
+# Tæl hvor mange af hver ressource spilleren ejer
+resource_counts = {}
+for province in player_provinces:
+    res = province.resource
+    resource_counts[res] = resource_counts.get(res, 0) + 1
+
 # Opret et custom event til vores tick-system (hvert 5. sekund = 5000 ms)
 ECONOMY_TICK = pygame.USEREVENT + 1
-pygame.time.set_timer(ECONOMY_TICK, 5000)
+pygame.time.set_timer(ECONOMY_TICK, 3000)
 
 print(f"Start Treasury: {player_economy.treasury} coins.")
 
@@ -127,7 +133,7 @@ def coldet(event):
             else:
                 print("Ingen Hav")
 
-        elif farve == (255, 255, 100) or farve == (100, 60, 60):
+        elif farve == (100, 60, 60):
             print("Bjergkæder kan ikke koloniseres. Det er for koldt!")
 
         else:
@@ -292,6 +298,37 @@ while running:
     treasury_text = font.render(f"{player_economy.treasury} $", True, (0, 0, 0))  # Sort tekst
     screen.blit(treasury_text, (70, 15))
 
+    # 1. Tegn top UI-bjælken
+    screen.blit(uncolonized_button.image_bjaelke, uncolonized_button.rect_bjaelke)
+
+    # 2. Statskasse (pengetaske-ikonet)
+    treasury_text = font.render(f"{player_economy.treasury} $", True, (0, 0, 0))
+    screen.blit(treasury_text, (70, 15))
+
+    # 3. Samlet befolkning (menneske-ikonet) - Tilpasset X-koordinat ud fra dit billede
+    total_population = sum(p.population for p in player_provinces)
+    pop_text = font.render(str(total_population), True, (0, 0, 0))
+    screen.blit(pop_text, (300, 15))
+
+    # 4. Ressourcer (Kvæg, Korn, Kul, Guld, Træ osv.)
+    # Vi henter mængden for hver ressource (sætter 0 hvis spilleren ikke ejer nogen af typen endnu)
+    res_counts = {}
+    for p in player_provinces:
+        res_counts[p.resource] = res_counts.get(p.resource, 0) + 1
+
+    livestock_text = font.render(str(res_counts.get("Livestock", 0)), True, (0, 0, 0))
+    grain_text = font.render(str(res_counts.get("Grain", 0)), True, (0, 0, 0))
+    coal_text = font.render(str(res_counts.get("Coal", 0)), True, (0, 0, 0))
+    gold_text = font.render(str(res_counts.get("Gold", 0)), True, (0, 0, 0))
+    timber_text = font.render(str(res_counts.get("Timber", 0)), True, (0, 0, 0))
+
+    # Tegn ressourcetallene på skærmen (Du skal justere X-koordinaterne [f.eks. 450, 580 osv.]
+    # , så de passer præcis med ikonerne på dit UI_Bjaelke.png billede)
+    screen.blit(livestock_text, (550, 15))
+    screen.blit(grain_text, (680, 15))
+    screen.blit(coal_text, (850, 15))
+    screen.blit(gold_text, (1020, 15))
+    screen.blit(timber_text, (1200, 15))
 
     pygame.display.flip()
 
