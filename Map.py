@@ -28,6 +28,10 @@ print("Havgrænser:", round(time.perf_counter() - start, 3), "sekunder")
 #### SSOT ####
 pygame.init()
 
+# Initialiser font modul og opret en tekst font for alt tekst i spillet
+pygame.font.init()
+font = pygame.font.SysFont("Arial", 24, bold=True)
+
 Screenbredde = 1500
 Screenhojde = 800
 
@@ -242,8 +246,8 @@ while running:
         if event.type == ECONOMY_TICK:
             earned = player_economy.process_tick(player_provinces)
             print(f"--- TICK (5 seconds passed) ---")
-            print(f"Income {len(player_provinces)} provinces: {earned} coins.")
-            print(f"New Treasury: {player_economy.treasury} coins.")
+            print(f"Income {len(player_provinces)} provinces: {earned} $.")
+            print(f"New Treasury: {player_economy.treasury} $.")
 
         if event.type == pygame.MOUSEBUTTONDOWN:
             if uncolonized_button.show and uncolonized_button.rect2.collidepoint(event.pos):
@@ -273,8 +277,13 @@ while running:
         screen.blit(uncolonized_button.image, uncolonized_button.rect)
         screen.blit(uncolonized_button.image3, uncolonized_button.rect3)
 
+    # 2.Tegn top UI-bjælken (hvis du har defineret uncolonized_button eller et samlet UI-objekt)
+    screen.blit(uncolonized_button.image_bjaelke, uncolonized_button.rect_bjaelke)
 
-#        if event.type == pygame.MOUSEBUTTONDOWN:
+    # 3. Render og tegn statskasse-teksten oven på pengetaske-ikonet i bjælken
+    # Justér koordinaterne (f.eks. x=70, y=15) så teksten rammer rigtigt ud for pengetasken på dit billede
+    treasury_text = font.render(f"{player_economy.treasury} $", True, (0, 0, 0))  # Sort tekst
+    screen.blit(treasury_text, (70, 15))
 
 
     pygame.display.flip()

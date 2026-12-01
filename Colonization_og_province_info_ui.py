@@ -33,6 +33,13 @@ class UNMTPUT(pygame.sprite.Sprite):
         self.rect3.topleft = (100, 50)
         self.show = False
 
+        # Tilføj top UI-bjælke (skift filnavnet til det rigtige hvis det er anderledes)
+        self.image_bjaelke = pygame.image.load("Gui elemnter/UI_Bjaelke.png").convert_alpha()
+        # Hvis den skal skaleres, kan du gøre det her (f.eks. til skærmens bredde på 1500px):
+        self.image_bjaelke = pygame.transform.scale(self.image_bjaelke, (1500, 60))
+        self.rect_bjaelke = self.image_bjaelke.get_rect()
+        self.rect_bjaelke.topleft = (0, 0)  # Placeres øverst på skærmen
+
 
 #2 - Regler
 

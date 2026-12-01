@@ -4,8 +4,7 @@ RESOURCE_PRICES = {
     "Timber": 10,
     "Coal": 15,
     "Grain": 5,
-    "Livestock": 20,
-    "Stone": 5
+    "Livestock": 20
 }
 
 
