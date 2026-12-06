@@ -4,11 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6dc53a19-5cee-48a2-953a-3c670c23d1c7" name="Changes" comment="Tilføjet tal for resten af UI-bjælken så man kan se hvilke ressourcer man har">
-      <change afterPath="$PROJECT_DIR$/Gui elemnter/event_knap.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Gui elemnter/event_papir.png" afterDir="false" />
+    <list default="true" id="6dc53a19-5cee-48a2-953a-3c670c23d1c7" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Colonization_og_province_info_ui.py" beforeDir="false" afterPath="$PROJECT_DIR$/Colonization_og_province_info_ui.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Map.py" beforeDir="false" afterPath="$PROJECT_DIR$/Map.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -29,12 +26,12 @@
   <component name="GitHubPullRequestSearchHistory">{
   &quot;lastFilter&quot;: {}
 }</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/Parstorm/NewWorld-Game.git&quot;,
-    &quot;accountId&quot;: &quot;1f8c3b17-b2c4-4c41-a208-14079f47dc26&quot;
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/Parstorm/NewWorld-Game",
+    "accountId": "d9f71446-3c04-48ce-a9b9-c0c503a5d6cd"
   }
-}</component>
+}]]></component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 6
 }</component>
@@ -85,7 +82,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-python-sdk-eff1e8def5f5-5bd6d13a2a75-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-262.10315.174" />
+        <option value="bundled-python-sdk-b3ae9b5d7125-f0eec537fc84-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-252.23892.439" />
       </set>
     </attachedChunks>
   </component>
@@ -185,7 +182,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796130824880</updated>
     </task>
-    <option name="localTasksCounter" value="12" />
+    <task id="LOCAL-00012" summary="Tilføjet tal for resten af UI-bjælken så man kan se hvilke ressourcer man har&#10;Indsat event system, ikke færdigt endnu">
+      <option name="closed" value="true" />
+      <created>1796134206422</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1796134206422</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -213,7 +218,8 @@
     <MESSAGE value="Addet check om det grænser havet&#10;&#10;addet         self.colonized = False&#10;        self.graenserhavet = graenserhavet&#10;        &#10;addet colonization.py og lande.py" />
     <MESSAGE value="Lavet economy.py, som sælger ressourcer, modulet skal udnytter et ticksystem lavet i map.py.&#10;Map.py printer statskassen for hvert tick (5 sekunder), og tjekker om hvor meget man tjener baseret på sine provinsers ressourcer" />
     <MESSAGE value="Tilføjet tal for resten af UI-bjælken så man kan se hvilke ressourcer man har" />
-    <option name="LAST_COMMIT_MESSAGE" value="Tilføjet tal for resten af UI-bjælken så man kan se hvilke ressourcer man har" />
+    <MESSAGE value="Tilføjet tal for resten af UI-bjælken så man kan se hvilke ressourcer man har&#10;Indsat event system, ikke færdigt endnu" />
+    <option name="LAST_COMMIT_MESSAGE" value="Tilføjet tal for resten af UI-bjælken så man kan se hvilke ressourcer man har&#10;Indsat event system, ikke færdigt endnu" />
     <option name="LAST_CHUNK_COMMIT_MESSAGE" value="polish dokumentet" />
   </component>
 </project>

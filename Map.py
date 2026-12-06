@@ -84,27 +84,6 @@ def draw_text_multiline(surface, text, font, color, rect, line_spacing=5):
         surface.blit(text_surface, (rect.x + 30, y))  # 30 pixels venstre-margin
         y += font.get_height() + line_spacing
 
-
-if event_ui.show:
-    # 1. Tegn papiret
-    screen.blit(event_ui.image_papir, event_ui.rect_papir)
-
-    # 2. Skriv selve event-teksten ovenpå papiret
-    event_beskrivelse = "Guldfeber! En gruppe eventyrere har fundet guld i modne provinser. Markedet boomer, men inflationen truer."
-    draw_text_multiline(screen, event_beskrivelse, font, (50, 40, 30), event_ui.rect_papir)
-
-    # 3. Tegn knapperne
-    screen.blit(event_ui.image_knap1, event_ui.rect_knap1)
-    screen.blit(event_ui.image_knap2, event_ui.rect_knap2)
-
-    # 4. Skriv tekst PÅ knapperne
-    knap1_tekst = font.render("Beskat guldet (+100 $)", True, (255, 255, 255))
-    knap2_tekst = font.render("Ignorer hændeselsen", True, (255, 255, 255))
-
-    # Placer teksten midt på knapperne
-    screen.blit(knap1_tekst, (event_ui.rect_knap1.x + 20, event_ui.rect_knap1.y + 15))
-    screen.blit(knap2_tekst, (event_ui.rect_knap2.x + 20, event_ui.rect_knap2.y + 15))
-
 # Opret et custom event til vores tick-system (hvert 5. sekund = 5000 ms)
 ECONOMY_TICK = pygame.USEREVENT + 1
 pygame.time.set_timer(ECONOMY_TICK, 3000)
@@ -199,6 +178,12 @@ def colonize_province():
 
     print("Colonization function started")
 
+    # Tjek om spilleren nu har erobret alle provinser (40 stk)
+    if len(player_provinces) >= 39:
+        global game_won
+        game_won = True
+        print("SEJER! Alle provinser er koloniseret!")
+
     if selected_province is None:
         print("ERROR: No province selected!")
         return
@@ -292,6 +277,8 @@ Loading = True
 
 ##### Main loop ####
 
+game_won = False
+
 running = True
 while running:
 
@@ -308,8 +295,8 @@ while running:
             print(f"Income {len(player_provinces)} provinces: {earned} $.")
             print(f"New Treasury: {player_economy.treasury} $.")
 
-            # 20% chance for at et event dukker op (hvis der ikke allerede er et åbent)
-            if not event_ui.show and random.random() < 0.20:
+            # 10% chance for at et event dukker op, hvis der ikke allerede er et åbent
+            if not event_ui.show and random.random() < 0.10:
                 event_ui.show = True
                 print("ET EVENT ER OPSTÅET!")
 
@@ -342,6 +329,8 @@ while running:
             if event.key == pygame.K_LEFT: venstre()
             if event.key == pygame.K_e:
                 event_ui.show = True
+            if game_won and event.key == pygame.K_ESCAPE:
+                running = False
 
     screen.fill((0, 0, 0))
     screen.blit(Loadingscreen().image, screen.fill((0, 0, 0)))
@@ -391,6 +380,52 @@ while running:
     screen.blit(coal_text, (850, 15))
     screen.blit(gold_text, (1020, 15))
     screen.blit(timber_text, (1200, 15))
+
+    # INDTEGN EVENT
+
+    if event_ui.show:
+        # Tegn papiret
+        screen.blit(event_ui.image_papir, event_ui.rect_papir)
+
+        # Skriv selve event-teksten ovenpå papiret
+        event_beskrivelse = "Guldfeber! En gruppe eventyrere har fundet guld i modne provinser. Markedet boomer, men inflationen truer."
+        draw_text_multiline(screen, event_beskrivelse, font, (50, 40, 30), event_ui.rect_papir)
+
+        # Tegn knapperne
+        screen.blit(event_ui.image_knap1, event_ui.rect_knap1)
+        screen.blit(event_ui.image_knap2, event_ui.rect_knap2)
+
+        # Skriv tekst PÅ knapperne
+        knap1_tekst = font.render("Beskat guldet (+100 $)", True, (255, 255, 255))
+        knap2_tekst = font.render("Ignorer hændeselsen", True, (255, 255, 255))
+
+        # Placer teksten midt på knapperne
+        screen.blit(knap1_tekst, (event_ui.rect_knap1.x + 20, event_ui.rect_knap1.y + 15))
+        screen.blit(knap2_tekst, (event_ui.rect_knap2.x + 20, event_ui.rect_knap2.y + 15))
+
+        # SEJRSSKÆRM
+
+        if game_won:
+            # Tegn en mørk baggrund der dækker spillet let
+            overlay = pygame.Surface((Screenbredde, Screenhojde))
+            overlay.set_alpha(200)  # Gør den let gennemsigtig
+            overlay.fill((0, 0, 0))
+            screen.blit(overlay, (0, 0))
+
+            # Vis endepapiret i midten (skaleret større)
+            end_rect = pygame.Rect(500, 150, 500, 500)
+            screen.blit(pygame.transform.scale(event_ui.image_papir, (500, 500)), end_rect)
+
+            # Skriv sejrstekst
+            titel_tekst = font.render("GODT KÆMPET HERRE!", True, (150, 30, 30))
+            besked_1 = font.render("Du har koloniseret hele kontinentet!", True, (50, 40, 30))
+            besked_2 = font.render(f"Tid spillet: {(pygame.time.get_ticks() // 1000) // 60} minutter", True, (50, 40, 30))
+            luk_besked = font.render("Tryk ESC for at lukke spillet", True, (100, 100, 100))
+
+            screen.blit(titel_tekst, (end_rect.x + 150, end_rect.y + 80))
+            screen.blit(besked_1, (end_rect.x + 60, end_rect.y + 160))
+            screen.blit(besked_2, (end_rect.x + 100, end_rect.y + 210))
+            screen.blit(luk_besked, (end_rect.x + 100, end_rect.y + 350))
 
     pygame.display.flip()
 
