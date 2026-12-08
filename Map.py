@@ -84,7 +84,7 @@ def draw_text_multiline(surface, text, font, color, rect, line_spacing=5):
         surface.blit(text_surface, (rect.x + 30, y))  # 30 pixels venstre-margin
         y += font.get_height() + line_spacing
 
-# Opret et custom event til vores tick-system (hvert 5. sekund = 5000 ms)
+# Opret et custom event til vores tick-system (hvert 3. sekund = 3000 ms)
 ECONOMY_TICK = pygame.USEREVENT + 1
 pygame.time.set_timer(ECONOMY_TICK, 3000)
 
@@ -117,7 +117,9 @@ map_y = -150
 
 uncolonized_button = UNMTPUT()
 
-########
+def is_game_paused():
+    # Returnerer True når et event er åbent eller spillet er vundet.
+    return event_ui.show or game_won
 
 ### Colour_detector ###
 
@@ -243,6 +245,99 @@ def colonize_province():
 
     print("Colonization completed!")
 
+### EVENTS ###
+
+def trigger_random_event():
+    global current_event
+    current_event = random.choice(EVENTS_LIST)
+    event_ui.show = True
+    print(f"Nyt event: {current_event['title']}")
+
+
+def apply_event_choice(choice_key):
+    # Kører effekten for choice_1 eller choice_2 på det aktive event.
+    if not current_event:
+        return
+
+    effect = current_event.get(choice_key)
+    if effect:
+        effect()
+
+# Konsekvenser af events
+
+def effect_small_gold():
+    player_economy.treasury += 100
+
+def effect_pay_festival():
+    player_economy.treasury -= 150
+    for p in player_provinces:
+        p.population += 100
+
+
+def effect_gain_population():
+    for p in player_provinces:
+        p.population += 200
+
+
+def effect_lose_population():
+    for p in player_provinces:
+        p.population = max(0, p.population - 150)
+
+def effect_war1():
+    for p in player_provinces:
+        p.population = max(0, p.population - 300)
+
+def effect_war2():
+    player_economy.treasury += 500
+    for p in player_provinces:
+        p.population = max(0, p.population - 800)
+
+
+EVENTS_LIST = [
+    {
+        "title": "Gold Rush",
+        "text": "Gold rush! Adventurers have discovered gold in your provinces.",
+        "btn1": "Tax the gold (+100 $)",
+        "btn2": "Ignore the event",
+        "choice_1": effect_small_gold,
+        "choice_2": None,
+    },
+    {
+        "title": "Harvest Festival",
+        "text": "A bountiful harvest has cheered the people, and they demand a grand celebration in the capital.",
+        "btn1": "Host a grand festival (-150 $, +100 pop/prov)",
+        "btn2": "Save the funds",
+        "choice_1": effect_pay_festival,
+        "choice_2": None,
+    },
+    {
+        "title": "Outbreak",
+        "text": "A mild fever is spreading along trade routes. Quarantine costs money, but spares lives.",
+        "btn1": "Enforce quarantine (-100 $)",
+        "btn2": "Let it pass (-150 pop/prov)",
+        "choice_1": lambda: setattr(player_economy, "treasury", player_economy.treasury - 100),
+        "choice_2": effect_lose_population,
+    },
+    {
+        "title": "Settlers",
+        "text": "Settlers from neighboring lands are heading toward your provinces hoping for a better life.",
+        "btn1": "Welcome them (+200 pop/prov)",
+        "btn2": "Hunt them (+100 $)",
+        "choice_1": effect_gain_population,
+        "choice_2": effect_small_gold,
+    },
+    {
+        "title": "War!",
+        "text": "You have gotten into a big skirmish with enemy scouts! Sending the best soldiers minimizes losses, but it neutralizes the sacking income.",
+        "btn1": "Send the best soldiers! (-300 pop/prov)",
+        "btn2": "Send the new recruits. (-800 pop/prov, 500 $)",
+        "choice_1": effect_war1,
+        "choice_2": effect_war2,
+    },
+]
+
+current_event = None
+
 ## Rykke billedet funktioner ##
 
 def down():
@@ -286,29 +381,34 @@ while running:
         if event.type == pygame.QUIT:
             running = False
 
-
-
-        # Lyt efter vores economy tick event hvert 5. sekund og giver en chance for et event opstår
+        # Lyt efter vores economy tick event og giver en chance for et event opstår
         if event.type == ECONOMY_TICK:
+            if is_game_paused():
+                continue
+
             earned = player_economy.process_tick(player_provinces)
-            print(f"--- TICK (5 seconds passed) ---")
+            print(f"--- TICK ---")
             print(f"Income {len(player_provinces)} provinces: {earned} $.")
             print(f"New Treasury: {player_economy.treasury} $.")
 
             # 10% chance for at et event dukker op, hvis der ikke allerede er et åbent
             if not event_ui.show and random.random() < 0.10:
-                event_ui.show = True
-                print("ET EVENT ER OPSTÅET!")
+                trigger_random_event()
 
         if event.type == pygame.MOUSEBUTTONDOWN:
+            if game_won:
+                continue
+
             if event_ui.show:
                 if event_ui.rect_knap1.collidepoint(event.pos):
-                    print("Valg 1 valgt!")
-                    player_economy.treasury += 100  # Eksempel på effekt
+                    apply_event_choice("choice_1")
                     event_ui.show = False
+                    current_event = None
                 elif event_ui.rect_knap2.collidepoint(event.pos):
-                    print("Valg 2 valgt!")
+                    apply_event_choice("choice_2")
                     event_ui.show = False
+                    current_event = None
+                continue
 
             if uncolonized_button.show and uncolonized_button.rect2.collidepoint(event.pos):
                 print("COLONIZE BUTTON PRESSED!")
@@ -328,7 +428,7 @@ while running:
             if event.key == pygame.K_RIGHT: hojre()
             if event.key == pygame.K_LEFT: venstre()
             if event.key == pygame.K_e:
-                event_ui.show = True
+                trigger_random_event()
             if game_won and event.key == pygame.K_ESCAPE:
                 running = False
 
@@ -341,27 +441,19 @@ while running:
         screen.blit(uncolonized_button.image, uncolonized_button.rect)
         screen.blit(uncolonized_button.image3, uncolonized_button.rect3)
 
-    # 2.Tegn top UI-bjælken (hvis du har defineret uncolonized_button eller et samlet UI-objekt)
+    # Tegn top UI-bjælken
     screen.blit(uncolonized_button.image_bjaelke, uncolonized_button.rect_bjaelke)
 
-    # 3. Render og tegn statskasse-teksten oven på pengetaske-ikonet i bjælken
-    # Justér koordinaterne (f.eks. x=70, y=15) så teksten rammer rigtigt ud for pengetasken på dit billede
-    treasury_text = font.render(f"{player_economy.treasury} $", True, (0, 0, 0))  # Sort tekst
-    screen.blit(treasury_text, (70, 15))
-
-    # 1. Tegn top UI-bjælken
-    screen.blit(uncolonized_button.image_bjaelke, uncolonized_button.rect_bjaelke)
-
-    # 2. Statskasse (pengetaske-ikonet)
+    # Statskasse (pengetaske-ikonet)
     treasury_text = font.render(f"{player_economy.treasury} $", True, (0, 0, 0))
     screen.blit(treasury_text, (70, 15))
 
-    # 3. Samlet befolkning (menneske-ikonet) - Tilpasset X-koordinat ud fra dit billede
+    # Samlet befolkning (menneske-ikonet) - Tilpasset X-koordinat ud fra dit billede
     total_population = sum(p.population for p in player_provinces)
     pop_text = font.render(str(total_population), True, (0, 0, 0))
     screen.blit(pop_text, (300, 15))
 
-    # 4. Ressourcer (Kvæg, Korn, Kul, Guld, Træ osv.)
+    # Ressourcer (Kvæg, Korn, Kul, Guld, Træ osv.)
     # Vi henter mængden for hver ressource (sætter 0 hvis spilleren ikke ejer nogen af typen endnu)
     res_counts = {}
     for p in player_provinces:
@@ -373,59 +465,51 @@ while running:
     gold_text = font.render(str(res_counts.get("Gold", 0)), True, (0, 0, 0))
     timber_text = font.render(str(res_counts.get("Timber", 0)), True, (0, 0, 0))
 
-    # Tegn ressourcetallene på skærmen (Du skal justere X-koordinaterne [f.eks. 450, 580 osv.]
-    # , så de passer præcis med ikonerne på dit UI_Bjaelke.png billede)
+    # Tegn ressourcetallene på skærmen
     screen.blit(livestock_text, (550, 15))
     screen.blit(grain_text, (680, 15))
     screen.blit(coal_text, (850, 15))
     screen.blit(gold_text, (1020, 15))
     screen.blit(timber_text, (1200, 15))
 
-    # INDTEGN EVENT
+    ### INDTEGN EVENT ###
 
-    if event_ui.show:
-        # Tegn papiret
+    if event_ui.show and current_event is not None:
         screen.blit(event_ui.image_papir, event_ui.rect_papir)
+        draw_text_multiline(screen, current_event["text"], font, (50, 40, 30), event_ui.rect_papir)
 
-        # Skriv selve event-teksten ovenpå papiret
-        event_beskrivelse = "Guldfeber! En gruppe eventyrere har fundet guld i modne provinser. Markedet boomer, men inflationen truer."
-        draw_text_multiline(screen, event_beskrivelse, font, (50, 40, 30), event_ui.rect_papir)
-
-        # Tegn knapperne
         screen.blit(event_ui.image_knap1, event_ui.rect_knap1)
         screen.blit(event_ui.image_knap2, event_ui.rect_knap2)
 
-        # Skriv tekst PÅ knapperne
-        knap1_tekst = font.render("Beskat guldet (+100 $)", True, (255, 255, 255))
-        knap2_tekst = font.render("Ignorer hændeselsen", True, (255, 255, 255))
+        knap1_tekst = font.render(current_event["btn1"], True, (255, 255, 255))
+        knap2_tekst = font.render(current_event["btn2"], True, (255, 255, 255))
 
-        # Placer teksten midt på knapperne
         screen.blit(knap1_tekst, (event_ui.rect_knap1.x + 20, event_ui.rect_knap1.y + 15))
         screen.blit(knap2_tekst, (event_ui.rect_knap2.x + 20, event_ui.rect_knap2.y + 15))
 
-        # SEJRSSKÆRM
+    ### SEJRSSKÆRM ###
 
-        if game_won:
-            # Tegn en mørk baggrund der dækker spillet let
-            overlay = pygame.Surface((Screenbredde, Screenhojde))
-            overlay.set_alpha(200)  # Gør den let gennemsigtig
-            overlay.fill((0, 0, 0))
-            screen.blit(overlay, (0, 0))
+    if game_won:
+        # Tegn en mørk baggrund der dækker spillet let
+        overlay = pygame.Surface((Screenbredde, Screenhojde))
+        overlay.set_alpha(200)  # Gør den let gennemsigtig
+        overlay.fill((0, 0, 0))
+        screen.blit(overlay, (0, 0))
 
-            # Vis endepapiret i midten (skaleret større)
-            end_rect = pygame.Rect(500, 150, 500, 500)
-            screen.blit(pygame.transform.scale(event_ui.image_papir, (500, 500)), end_rect)
+        # Vis endepapiret i midten (skaleret større)
+        end_rect = pygame.Rect(500, 150, 500, 500)
+        screen.blit(pygame.transform.scale(event_ui.image_papir, (500, 500)), end_rect)
 
-            # Skriv sejrstekst
-            titel_tekst = font.render("GODT KÆMPET HERRE!", True, (150, 30, 30))
-            besked_1 = font.render("Du har koloniseret hele kontinentet!", True, (50, 40, 30))
-            besked_2 = font.render(f"Tid spillet: {(pygame.time.get_ticks() // 1000) // 60} minutter", True, (50, 40, 30))
-            luk_besked = font.render("Tryk ESC for at lukke spillet", True, (100, 100, 100))
+        # Skriv sejrstekst
+        titel_tekst = font.render("Well Fought Sire!", True, (150, 30, 30))
+        besked_1 = font.render("You have colonized the whole continent!", True, (50, 40, 30))
+        besked_2 = font.render(f"Time played: {(pygame.time.get_ticks() // 1000) // 60} minutes", True, (50, 40, 30))
+        luk_besked = font.render("Press ESC to leave the game", True, (100, 100, 100))
 
-            screen.blit(titel_tekst, (end_rect.x + 150, end_rect.y + 80))
-            screen.blit(besked_1, (end_rect.x + 60, end_rect.y + 160))
-            screen.blit(besked_2, (end_rect.x + 100, end_rect.y + 210))
-            screen.blit(luk_besked, (end_rect.x + 100, end_rect.y + 350))
+        screen.blit(titel_tekst, (end_rect.x + 150, end_rect.y + 80))
+        screen.blit(besked_1, (end_rect.x + 60, end_rect.y + 160))
+        screen.blit(besked_2, (end_rect.x + 100, end_rect.y + 210))
+        screen.blit(luk_besked, (end_rect.x + 100, end_rect.y + 350))
 
     pygame.display.flip()
 
