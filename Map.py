@@ -5,6 +5,7 @@ from Colonization_og_province_info_ui import UNMTPUT
 from ProvincesCode import color_to_province
 import numpy as np
 from Economy import Economy
+from Byg import process_building_tick, handle_building_keys
 from Lande import lande, landfarver
 from Intro_Video import introvideo
 from Colonization_og_province_info_ui import EventUI
@@ -387,6 +388,7 @@ while running:
                 continue
 
             earned = player_economy.process_tick(player_provinces)
+            earned += process_building_tick(player_provinces, player_economy)
             print(f"--- TICK ---")
             print(f"Income {len(player_provinces)} provinces: {earned} $.")
             print(f"New Treasury: {player_economy.treasury} $.")
@@ -427,6 +429,7 @@ while running:
             if event.key == pygame.K_UP: up()
             if event.key == pygame.K_RIGHT: hojre()
             if event.key == pygame.K_LEFT: venstre()
+            handle_building_keys(event, selected_province, player_economy, player_provinces)
             if event.key == pygame.K_e:
                 trigger_random_event()
             if game_won and event.key == pygame.K_ESCAPE:
