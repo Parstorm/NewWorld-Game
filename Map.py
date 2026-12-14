@@ -44,7 +44,7 @@ Havetsfarve = (255, 255, 255)
 screen = pygame.display.set_mode((Screenbredde, Screenhojde))
 
 #INTRO VIDEO SPILLES MED DENNE
-# introvideo(screen, "DDU_video_intro.mp4")
+introvideo(screen, "DDU_video_intro.mp4")
 
 # Sæt klokken op til at styre FPS (60 FPS)
 clock = pygame.time.Clock()
